@@ -24,7 +24,8 @@ At fixed Tucker ranks, the trainable parameter count `n_p · (r₁² + r₂² + 
 Lora_Craft_2026/
 ├── src/
 │   ├── tucker_lora_utils.py            # HOSVD, Tucker reconstruction, TuckerLoRAParametrization
-│   ├── tucker_lora_llama.py            # CRAFT wrapper for LLaMA-family models (Q/K/V/O grouping, freezing, save/load)
+│   ├── tucker_lora_llama.py            # Default CRAFT wrapper: adapts Q, V (K, O frozen) — used for most experiments
+│   ├── tucker_lora_llama_qkvo.py       # CRAFT★ wrapper: adapts all four projections Q, K, V, O
 │   └── tucker_lora_commonsense_170k.py # Commonsense-170K fine-tuning + generative evaluation (LLM-Adapters protocol)
 ├── scripts/
 │   ├── run_commonsense_170k_32_250_250.slurm  # Example SLURM job (LLaMA3-8B, ranks 32,250,250)
@@ -106,6 +107,28 @@ Key arguments:
 | `--max_train_examples N` | Debug cap on training examples | off |
 
 Evaluation is **generative** (LLM-Adapters protocol): beam search with 4 beams, ≤32 new tokens, regex answer extraction per task. Accuracy is computed after each epoch; the best-average checkpoint is saved to `output_dir/best_checkpoint/adaptation_weights.pt` (only the `J⁽ⁿ⁾` matrices and the config — a few hundred KB).
+
+### Two variants: CRAFT (Q, V) and CRAFT★ (Q, K, V, O)
+
+The repository ships two wrapper implementations, selected via `--adapt_projections`:
+
+| Variant | Flag | Adapted projections | File | Params (P size) |
+|---|---|---|---|---|
+| **CRAFT** (default) | `--adapt_projections qv` | Q, V (K, O frozen) | `src/tucker_lora_llama.py` | `2·(r₁²+r₂²+r₃²)` |
+| **CRAFT★** | `--adapt_projections qkvo` | Q, K, V, O | `src/tucker_lora_llama_qkvo.py` | `4·(r₁²+r₂²+r₃²)` |
+
+The Q,V default follows the standard LoRA convention and was used for most experiments (all provided logs are Q,V runs). CRAFT★ decomposes each of the four projection types into its own cross-layer tensor — grouped-query attention models like LLaMA3-8B are handled without modification, since K/V stacks are decomposed separately from Q/O. Example CRAFT★ run (ranks (32, 360, 360) → `4·(32²+360²+360²) ≈ 1.0M` params):
+
+```bash
+python src/tucker_lora_commonsense_170k.py \
+    --model_name_or_path meta-llama/Meta-Llama-3-8B \
+    --adapt_projections qkvo \
+    --tucker_ranks 32,360,360 \
+    --train_data data/ft-training_set/commonsense_170k.json \
+    --eval_data_root data/dataset \
+    --bf16 --gradient_checkpointing \
+    --output_dir ./output/llama3_craft_star_r32_360_360
+```
 
 ### SLURM
 

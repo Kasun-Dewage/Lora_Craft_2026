@@ -311,6 +311,9 @@ def main():
     ap.add_argument("--output_dir", type=str, required=True)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tucker_ranks", type=str, default="32,128,128")
+    ap.add_argument("--adapt_projections", type=str, default="qv", choices=["qv", "qkvo"],
+                    help="Which attention projections to adapt: 'qv' (default, Q and V only; "
+                         "K and O frozen) or 'qkvo' (CRAFT*: all four projections).")
     ap.add_argument("--lora_alpha", type=float, default=1.0)
     ap.add_argument("--lora_dropout", type=float, default=0.0)
     ap.add_argument("--warmup_ratio", type=float, default=0.06)
@@ -350,13 +353,20 @@ def main():
     model.config.pad_token_id = tokenizer.pad_token_id
 
     # ------------------------------------------------------------------
-    # Tucker-LoRA on Q, V (K, O frozen). No classifier head -> override
-    # classifier_patterns to a non-matching token so nothing extra is
-    # unfrozen. lm_head stays frozen (standard LoRA practice).
+    # Tucker-LoRA on the selected projections. Default 'qv' adapts Q, V
+    # (K, O frozen); 'qkvo' adapts all four projections (CRAFT*).
+    # No classifier head -> override classifier_patterns to a
+    # non-matching token so nothing extra is unfrozen. lm_head stays
+    # frozen (standard LoRA practice).
     # ------------------------------------------------------------------
+    if args.adapt_projections == "qkvo":
+        from tucker_lora_llama_qkvo import TuckerLoRAModelLlama as TuckerWrapperCls
+    else:
+        TuckerWrapperCls = TuckerLoRAModelLlama
     tucker_ranks = tuple(map(int, args.tucker_ranks.split(",")))
-    logger.info(f"Applying Tucker-LoRA ranks={tucker_ranks} to Q, V projections")
-    tucker_lora_model = TuckerLoRAModelLlama(
+    logger.info(f"Applying Tucker-LoRA ranks={tucker_ranks} to "
+                f"projections: {args.adapt_projections.upper()}")
+    tucker_lora_model = TuckerWrapperCls(
         model=model,
         tucker_ranks=tucker_ranks,
         lora_alpha=args.lora_alpha,

@@ -48,16 +48,20 @@ class TuckerLoRAModelLlama:
     def _apply_adaptations(self):
         attention_groups = self._group_attention_layers()
 
-        for proj_type in ["query", "key", "value", "output"]:
+        for proj_type in ["query", "value"]:
             if attention_groups[proj_type]:
                 self._apply_tucker_to_projection(attention_groups[proj_type], proj_type)
+
+        for proj_type in ["key", "output"]:
+            if attention_groups[proj_type]:
+                self._freeze_projection(attention_groups[proj_type], proj_type)
 
         self._freeze_non_attention_layers()
         self._setup_gradients()
 
         print(f"\n{'='*60}")
-        print(f"Applied Tucker-LoRA to {len(self.tucker_layers)} projections (Q, K, V, O)")
-        print(f"Frozen {len(self.frozen_layers)} layers (non-attention only)")
+        print(f"Applied Tucker-LoRA to {len(self.tucker_layers)} projections (Q, V)")
+        print(f"Frozen {len(self.frozen_layers)} layers (including K, O)")
         print(f"Original weights are preserved exactly")
         print(f"Classifier head: UNFROZEN (trainable)")
         print(f"{'='*60}\n")
@@ -239,7 +243,7 @@ class TuckerLoRAModelLlama:
         print(f"Frozen parameters:     {params['frozen']:,}")
         print(f"Trainable percentage:  {params['percentage']:.4f}%")
         print(f"\nTucker ranks: {self.tucker_ranks}")
-        print(f"Tucker-LoRA applied to: Q, K, V, O")
+        print(f"Tucker-LoRA applied to: Q, V only (K, O frozen)")
         print("=" * 60)
 
     def get_adaptation_magnitude(self):
