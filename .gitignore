@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Experiment outputs
+output/
+checkpoints/
+wandb/
+*.pt
+*.bin
+*.safetensors
+
+# Data (download via scripts/download_commonsense_data.sh)
+data/
+
+# Cluster / logs produced by new runs (curated logs live in results/)
+*.out
+*.err
+slurm-*.out
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
