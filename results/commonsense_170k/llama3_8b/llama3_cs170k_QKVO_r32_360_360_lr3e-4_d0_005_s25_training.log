@@ -1,0 +1,769 @@
+2026-06-04 00:43:03,251 - INFO - Loading model: meta-llama/Meta-Llama-3-8B
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.39s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.33s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.41s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.08s/it]
+2026-06-04 00:43:13,834 - INFO - Applying Tucker-LoRA ranks=(32, 360, 360) to Q, V projections
+2026-06-04 00:53:53,848 - INFO - Loading training data: ./data/ft-training_set/commonsense_170k.json
+2026-06-04 00:53:54,680 - INFO -   Train examples: 170420
+  query: 32 layers found
+  key: 32 layers found
+  value: 32 layers found
+  output: 32 layers found
+
+WARNING: No classifier head parameters found to unfreeze!
+  Searched for patterns: ['__never_match__']
+  Available top-level modules: ['model', 'lm_head']
+
+============================================================
+Applied Tucker-LoRA to 128 projections (Q, K, V, O)
+Frozen 97 layers (non-attention only)
+Original weights are preserved exactly
+Classifier head: UNFROZEN (trainable)
+============================================================
+
+
+============================================================
+PARAMETER SUMMARY
+============================================================
+Total parameters:      8,031,302,144
+Trainable parameters:  1,040,896
+  - Tucker-LoRA:       1,040,896
+  - Classifier head:   0
+Frozen parameters:     8,030,261,248
+Trainable percentage:  0.0130%
+
+Tucker ranks: (32, 360, 360)
+Tucker-LoRA applied to: Q, K, V, O
+============================================================
+Tokenizing train:   0%|          | 0/170420 [00:00<?, ? examples/s]Tokenizing train:   0%|          | 276/170420 [00:00<01:02, 2738.08 examples/s]Tokenizing train:   0%|          | 611/170420 [00:00<00:54, 3088.51 examples/s]Tokenizing train:   1%|          | 948/170420 [00:00<00:52, 3213.08 examples/s]Tokenizing train:   1%|          | 1331/170420 [00:00<00:58, 2866.57 examples/s]Tokenizing train:   1%|          | 1664/170420 [00:00<00:56, 3012.06 examples/s]Tokenizing train:   1%|          | 1998/170420 [00:00<00:54, 3112.55 examples/s]Tokenizing train:   1%|▏         | 2458/170420 [00:00<00:54, 3089.76 examples/s]Tokenizing train:   2%|▏         | 2796/170420 [00:00<00:52, 3165.75 examples/s]Tokenizing train:   2%|▏         | 3252/170420 [00:01<00:53, 3115.42 examples/s]Tokenizing train:   2%|▏         | 3587/170420 [00:01<00:52, 3174.60 examples/s]Tokenizing train:   2%|▏         | 3923/170420 [00:01<00:51, 3223.97 examples/s]Tokenizing train:   3%|▎         | 4384/170420 [00:01<00:52, 3165.60 examples/s]Tokenizing train:   3%|▎         | 4721/170420 [00:01<00:51, 3217.82 examples/s]Tokenizing train:   3%|▎         | 5186/170420 [00:01<00:52, 3172.03 examples/s]Tokenizing train:   3%|▎         | 5525/170420 [00:01<00:51, 3223.42 examples/s]Tokenizing train:   3%|▎         | 5865/170420 [00:01<00:50, 3268.34 examples/s]Tokenizing train:   4%|▎         | 6339/170420 [00:02<00:51, 3198.86 examples/s]Tokenizing train:   4%|▍         | 6679/170420 [00:02<00:50, 3248.02 examples/s]Tokenizing train:   4%|▍         | 7172/170420 [00:02<00:50, 3201.03 examples/s]Tokenizing train:   4%|▍         | 7514/170420 [00:02<00:50, 3251.74 examples/s]Tokenizing train:   5%|▍         | 7853/170420 [00:02<00:49, 3285.81 examples/s]Tokenizing train:   5%|▍         | 8342/170420 [00:02<00:50, 3221.54 examples/s]Tokenizing train:   5%|▌         | 8683/170420 [00:02<00:49, 3264.97 examples/s]Tokenizing train:   5%|▌         | 9173/170420 [00:02<00:50, 3217.56 examples/s]Tokenizing train:   6%|▌         | 9601/170420 [00:03<00:51, 3095.47 examples/s]Tokenizing train:   6%|▌         | 9940/170420 [00:03<00:56, 2821.00 examples/s]Tokenizing train:   6%|▌         | 10229/170420 [00:03<01:03, 2536.81 examples/s]Tokenizing train:   6%|▌         | 10579/170420 [00:03<01:04, 2470.99 examples/s]Tokenizing train:   6%|▋         | 10944/170420 [00:03<01:04, 2455.12 examples/s]Tokenizing train:   7%|▋         | 11233/170420 [00:03<01:09, 2291.62 examples/s]Tokenizing train:   7%|▋         | 11569/170420 [00:03<01:09, 2272.22 examples/s]Tokenizing train:   7%|▋         | 11906/170420 [00:04<01:10, 2260.45 examples/s]Tokenizing train:   7%|▋         | 12224/170420 [00:04<01:13, 2165.91 examples/s]Tokenizing train:   7%|▋         | 12462/170420 [00:04<01:11, 2210.49 examples/s]Tokenizing train:   8%|▊         | 12795/170420 [00:04<01:11, 2211.10 examples/s]Tokenizing train:   8%|▊         | 13110/170420 [00:04<01:13, 2127.68 examples/s]Tokenizing train:   8%|▊         | 13339/170420 [00:04<01:12, 2162.42 examples/s]Tokenizing train:   8%|▊         | 13571/170420 [00:04<01:11, 2199.52 examples/s]Tokenizing train:   8%|▊         | 13804/170420 [00:04<01:10, 2228.44 examples/s]Tokenizing train:   8%|▊         | 14107/170420 [00:05<01:13, 2113.84 examples/s]Tokenizing train:   8%|▊         | 14328/170420 [00:05<01:13, 2129.05 examples/s]Tokenizing train:   9%|▊         | 14550/170420 [00:05<01:12, 2150.60 examples/s]Tokenizing train:   9%|▊         | 14774/170420 [00:05<01:11, 2171.38 examples/s]Tokenizing train:   9%|▉         | 15000/170420 [00:05<01:15, 2061.92 examples/s]Tokenizing train:   9%|▉         | 15224/170420 [00:05<01:13, 2108.33 examples/s]Tokenizing train:   9%|▉         | 15455/170420 [00:05<01:11, 2158.07 examples/s]Tokenizing train:   9%|▉         | 15691/170420 [00:05<01:10, 2208.64 examples/s]Tokenizing train:   9%|▉         | 15923/170420 [00:05<01:09, 2238.30 examples/s]Tokenizing train:  10%|▉         | 16225/170420 [00:06<01:13, 2102.97 examples/s]Tokenizing train:  10%|▉         | 16459/170420 [00:06<01:11, 2161.78 examples/s]Tokenizing train:  10%|▉         | 16690/170420 [00:06<01:09, 2199.22 examples/s]Tokenizing train:  10%|▉         | 16916/170420 [00:06<01:09, 2214.62 examples/s]Tokenizing train:  10%|█         | 17232/170420 [00:06<01:11, 2130.67 examples/s]Tokenizing train:  10%|█         | 17454/170420 [00:06<01:11, 2151.53 examples/s]Tokenizing train:  10%|█         | 17681/170420 [00:06<01:10, 2181.83 examples/s]Tokenizing train:  11%|█         | 17912/170420 [00:06<01:08, 2214.82 examples/s]Tokenizing train:  11%|█         | 18226/170420 [00:07<01:12, 2097.10 examples/s]Tokenizing train:  11%|█         | 18453/170420 [00:07<01:11, 2139.12 examples/s]Tokenizing train:  11%|█         | 18689/170420 [00:07<01:09, 2196.44 examples/s]Tokenizing train:  11%|█         | 18921/170420 [00:07<01:08, 2225.36 examples/s]Tokenizing train:  11%|█▏        | 19223/170420 [00:07<01:12, 2099.44 examples/s]Tokenizing train:  11%|█▏        | 19457/170420 [00:07<01:09, 2157.99 examples/s]Tokenizing train:  12%|█▏        | 19681/170420 [00:07<01:09, 2179.49 examples/s]Tokenizing train:  12%|█▏        | 19908/170420 [00:07<01:08, 2200.77 examples/s]Tokenizing train:  12%|█▏        | 20238/170420 [00:07<01:10, 2125.11 examples/s]Tokenizing train:  12%|█▏        | 20472/170420 [00:08<01:08, 2176.94 examples/s]Tokenizing train:  12%|█▏        | 20803/170420 [00:08<01:08, 2181.81 examples/s]Tokenizing train:  12%|█▏        | 21108/170420 [00:08<01:11, 2082.52 examples/s]Tokenizing train:  13%|█▎        | 21329/170420 [00:08<01:10, 2110.92 examples/s]Tokenizing train:  13%|█▎        | 21558/170420 [00:08<01:09, 2154.96 examples/s]Tokenizing train:  13%|█▎        | 21794/170420 [00:08<01:07, 2208.07 examples/s]Tokenizing train:  13%|█▎        | 22115/170420 [00:08<01:09, 2141.98 examples/s]Tokenizing train:  13%|█▎        | 22343/170420 [00:08<01:08, 2174.18 examples/s]Tokenizing train:  13%|█▎        | 22580/170420 [00:09<01:06, 2222.54 examples/s]Tokenizing train:  13%|█▎        | 22805/170420 [00:09<01:06, 2227.31 examples/s]Tokenizing train:  14%|█▎        | 23103/170420 [00:09<01:10, 2101.48 examples/s]Tokenizing train:  14%|█▎        | 23432/170420 [00:09<01:08, 2131.14 examples/s]Tokenizing train:  14%|█▍        | 23662/170420 [00:09<01:07, 2168.71 examples/s]Tokenizing train:  14%|█▍        | 23893/170420 [00:09<01:06, 2203.62 examples/s]Tokenizing train:  14%|█▍        | 24216/170420 [00:09<01:09, 2089.09 examples/s]Tokenizing train:  14%|█▍        | 24444/170420 [00:09<01:08, 2135.26 examples/s]Tokenizing train:  14%|█▍        | 24667/170420 [00:10<01:07, 2157.24 examples/s]Tokenizing train:  15%|█▍        | 24899/170420 [00:10<01:06, 2195.31 examples/s]Tokenizing train:  15%|█▍        | 25226/170420 [00:10<01:09, 2091.75 examples/s]Tokenizing train:  15%|█▍        | 25445/170420 [00:10<01:08, 2112.98 examples/s]Tokenizing train:  15%|█▌        | 25684/170420 [00:10<01:06, 2182.39 examples/s]Tokenizing train:  15%|█▌        | 25936/170420 [00:10<01:03, 2272.97 examples/s]Tokenizing train:  15%|█▌        | 26259/170420 [00:10<01:04, 2225.08 examples/s]Tokenizing train:  16%|█▌        | 26510/170420 [00:10<01:02, 2298.11 examples/s]Tokenizing train:  16%|█▌        | 26763/170420 [00:10<01:00, 2357.14 examples/s]Tokenizing train:  16%|█▌        | 27122/170420 [00:11<01:02, 2277.44 examples/s]Tokenizing train:  16%|█▌        | 27368/170420 [00:11<01:01, 2321.48 examples/s]Tokenizing train:  16%|█▌        | 27615/170420 [00:11<01:00, 2357.54 examples/s]Tokenizing train:  16%|█▋        | 27867/170420 [00:11<00:59, 2400.97 examples/s]Tokenizing train:  17%|█▋        | 28170/170420 [00:11<01:03, 2255.99 examples/s]Tokenizing train:  17%|█▋        | 28421/170420 [00:11<01:01, 2319.13 examples/s]Tokenizing train:  17%|█▋        | 28676/170420 [00:11<00:59, 2380.92 examples/s]Tokenizing train:  17%|█▋        | 28928/170420 [00:11<00:58, 2415.18 examples/s]Tokenizing train:  17%|█▋        | 29250/170420 [00:12<01:01, 2309.84 examples/s]Tokenizing train:  17%|█▋        | 29499/170420 [00:12<00:59, 2353.59 examples/s]Tokenizing train:  17%|█▋        | 29750/170420 [00:12<00:58, 2391.93 examples/s]Tokenizing train:  18%|█▊        | 30000/170420 [00:12<01:01, 2299.38 examples/s]Tokenizing train:  18%|█▊        | 30251/170420 [00:12<00:59, 2355.44 examples/s]Tokenizing train:  18%|█▊        | 30505/170420 [00:12<00:58, 2406.88 examples/s]Tokenizing train:  18%|█▊        | 30761/170420 [00:12<00:57, 2447.90 examples/s]Tokenizing train:  18%|█▊        | 31123/170420 [00:12<00:59, 2345.16 examples/s]Tokenizing train:  18%|█▊        | 31368/170420 [00:12<00:58, 2370.59 examples/s]Tokenizing train:  19%|█▊        | 31620/170420 [00:12<00:57, 2408.59 examples/s]Tokenizing train:  19%|█▊        | 31870/170420 [00:13<00:56, 2431.65 examples/s]Tokenizing train:  19%|█▉        | 32194/170420 [00:13<00:59, 2327.52 examples/s]Tokenizing train:  19%|█▉        | 32444/170420 [00:13<00:58, 2368.81 examples/s]Tokenizing train:  19%|█▉        | 32693/170420 [00:13<00:57, 2398.61 examples/s]Tokenizing train:  19%|█▉        | 32945/170420 [00:13<00:56, 2432.17 examples/s]Tokenizing train:  20%|█▉        | 33264/170420 [00:13<00:59, 2315.42 examples/s]Tokenizing train:  20%|█▉        | 33514/170420 [00:13<00:58, 2360.38 examples/s]Tokenizing train:  20%|█▉        | 33762/170420 [00:13<00:57, 2390.25 examples/s]Tokenizing train:  20%|██        | 34126/170420 [00:14<00:59, 2308.58 examples/s]Tokenizing train:  20%|██        | 34379/170420 [00:14<00:57, 2362.26 examples/s]Tokenizing train:  20%|██        | 34633/170420 [00:14<00:56, 2407.75 examples/s]Tokenizing train:  20%|██        | 34887/170420 [00:14<00:55, 2440.65 examples/s]Tokenizing train:  21%|██        | 35251/170420 [00:14<00:57, 2339.17 examples/s]Tokenizing train:  21%|██        | 35503/170420 [00:14<00:56, 2383.13 examples/s]Tokenizing train:  21%|██        | 35755/170420 [00:14<00:55, 2417.05 examples/s]Tokenizing train:  21%|██        | 36000/170420 [00:14<00:58, 2311.64 examples/s]Tokenizing train:  21%|██▏       | 36249/170420 [00:14<00:56, 2355.85 examples/s]Tokenizing train:  21%|██▏       | 36503/170420 [00:15<00:55, 2402.40 examples/s]Tokenizing train:  22%|██▏       | 36756/170420 [00:15<00:54, 2436.99 examples/s]Tokenizing train:  22%|██▏       | 37123/170420 [00:15<00:57, 2330.87 examples/s]Tokenizing train:  22%|██▏       | 37369/170420 [00:15<00:56, 2362.78 examples/s]Tokenizing train:  22%|██▏       | 37617/170420 [00:15<00:55, 2392.65 examples/s]Tokenizing train:  22%|██▏       | 37867/170420 [00:15<00:54, 2419.22 examples/s]Tokenizing train:  22%|██▏       | 38192/170420 [00:15<00:56, 2322.57 examples/s]Tokenizing train:  23%|██▎       | 38441/170420 [00:15<00:55, 2362.25 examples/s]Tokenizing train:  23%|██▎       | 38687/170420 [00:15<00:55, 2385.31 examples/s]Tokenizing train:  23%|██▎       | 38936/170420 [00:16<00:54, 2409.94 examples/s]Tokenizing train:  23%|██▎       | 39257/170420 [00:16<00:56, 2304.45 examples/s]Tokenizing train:  23%|██▎       | 39507/170420 [00:16<00:55, 2352.72 examples/s]Tokenizing train:  23%|██▎       | 39756/170420 [00:16<00:54, 2388.21 examples/s]Tokenizing train:  23%|██▎       | 40000/170420 [00:16<00:57, 2288.03 examples/s]Tokenizing train:  24%|██▎       | 40252/170420 [00:16<00:55, 2347.04 examples/s]Tokenizing train:  24%|██▍       | 40506/170420 [00:16<00:54, 2398.97 examples/s]Tokenizing train:  24%|██▍       | 40761/170420 [00:16<00:53, 2439.47 examples/s]Tokenizing train:  24%|██▍       | 41124/170420 [00:17<00:55, 2339.36 examples/s]Tokenizing train:  24%|██▍       | 41376/170420 [00:17<00:54, 2382.38 examples/s]Tokenizing train:  24%|██▍       | 41631/170420 [00:17<00:53, 2424.20 examples/s]Tokenizing train:  25%|██▍       | 41883/170420 [00:17<00:52, 2448.66 examples/s]Tokenizing train:  25%|██▍       | 42248/170420 [00:17<00:54, 2340.27 examples/s]Tokenizing train:  25%|██▍       | 42498/170420 [00:17<00:53, 2379.97 examples/s]Tokenizing train:  25%|██▌       | 42747/170420 [00:17<00:53, 2407.02 examples/s]Tokenizing train:  25%|██▌       | 43000/170420 [00:17<00:55, 2304.92 examples/s]Tokenizing train:  25%|██▌       | 43251/170420 [00:17<00:53, 2356.58 examples/s]Tokenizing train:  26%|██▌       | 43506/170420 [00:18<00:52, 2408.40 examples/s]Tokenizing train:  26%|██▌       | 43757/170420 [00:18<00:52, 2435.63 examples/s]Tokenizing train:  26%|██▌       | 44123/170420 [00:18<00:53, 2342.14 examples/s]Tokenizing train:  26%|██▌       | 44373/170420 [00:18<00:52, 2381.54 examples/s]Tokenizing train:  26%|██▌       | 44623/170420 [00:18<00:52, 2410.05 examples/s]Tokenizing train:  26%|██▋       | 44876/170420 [00:18<00:51, 2439.26 examples/s]Tokenizing train:  26%|██▋       | 45126/170420 [00:18<00:53, 2325.41 examples/s]Tokenizing train:  27%|██▋       | 45378/170420 [00:18<00:52, 2376.07 examples/s]Tokenizing train:  27%|██▋       | 45632/170420 [00:18<00:51, 2419.07 examples/s]Tokenizing train:  27%|██▋       | 45886/170420 [00:18<00:50, 2450.74 examples/s]Tokenizing train:  27%|██▋       | 46253/170420 [00:19<00:52, 2353.65 examples/s]Tokenizing train:  27%|██▋       | 46509/170420 [00:19<00:51, 2403.56 examples/s]Tokenizing train:  27%|██▋       | 46763/170420 [00:19<00:50, 2438.19 examples/s]Tokenizing train:  28%|██▊       | 47123/170420 [00:19<00:52, 2339.94 examples/s]Tokenizing train:  28%|██▊       | 47376/170420 [00:19<00:51, 2386.52 examples/s]Tokenizing train:  28%|██▊       | 47631/170420 [00:19<00:50, 2425.77 examples/s]Tokenizing train:  28%|██▊       | 47883/170420 [00:19<00:49, 2451.25 examples/s]Tokenizing train:  28%|██▊       | 48250/170420 [00:19<00:52, 2349.17 examples/s]Tokenizing train:  28%|██▊       | 48506/170420 [00:20<00:50, 2399.64 examples/s]Tokenizing train:  29%|██▊       | 48758/170420 [00:20<00:50, 2430.41 examples/s]Tokenizing train:  29%|██▉       | 49124/170420 [00:20<00:51, 2343.04 examples/s]Tokenizing train:  29%|██▉       | 49379/170420 [00:20<00:50, 2391.74 examples/s]Tokenizing train:  29%|██▉       | 49634/170420 [00:20<00:49, 2430.07 examples/s]Tokenizing train:  29%|██▉       | 49886/170420 [00:20<00:49, 2452.71 examples/s]Tokenizing train:  29%|██▉       | 50251/170420 [00:20<00:51, 2355.39 examples/s]Tokenizing train:  30%|██▉       | 50504/170420 [00:20<00:50, 2396.43 examples/s]Tokenizing train:  30%|██▉       | 50758/170420 [00:21<00:49, 2433.06 examples/s]Tokenizing train:  30%|███       | 51126/170420 [00:21<00:50, 2342.84 examples/s]Tokenizing train:  30%|███       | 51379/170420 [00:21<00:49, 2386.65 examples/s]Tokenizing train:  30%|███       | 51633/170420 [00:21<00:48, 2424.84 examples/s]Tokenizing train:  30%|███       | 51883/170420 [00:21<00:48, 2440.74 examples/s]Tokenizing train:  31%|███       | 52245/170420 [00:21<00:50, 2332.43 examples/s]Tokenizing train:  31%|███       | 52491/170420 [00:21<00:49, 2363.08 examples/s]Tokenizing train:  31%|███       | 52738/170420 [00:21<00:49, 2390.87 examples/s]Tokenizing train:  31%|███       | 52991/170420 [00:21<00:48, 2426.66 examples/s]Tokenizing train:  31%|███▏      | 53316/170420 [00:22<00:50, 2325.56 examples/s]Tokenizing train:  31%|███▏      | 53566/170420 [00:22<00:49, 2368.92 examples/s]Tokenizing train:  32%|███▏      | 53818/170420 [00:22<00:48, 2407.41 examples/s]Tokenizing train:  32%|███▏      | 54138/170420 [00:22<00:50, 2301.61 examples/s]Tokenizing train:  32%|███▏      | 54385/170420 [00:22<00:49, 2343.04 examples/s]Tokenizing train:  32%|███▏      | 54637/170420 [00:22<00:48, 2386.31 examples/s]Tokenizing train:  32%|███▏      | 54887/170420 [00:22<00:47, 2414.19 examples/s]Tokenizing train:  32%|███▏      | 55243/170420 [00:22<00:51, 2227.71 examples/s]Tokenizing train:  33%|███▎      | 55494/170420 [00:23<00:50, 2294.80 examples/s]Tokenizing train:  33%|███▎      | 55740/170420 [00:23<00:49, 2337.04 examples/s]Tokenizing train:  33%|███▎      | 55996/170420 [00:23<00:47, 2393.53 examples/s]Tokenizing train:  33%|███▎      | 56322/170420 [00:23<00:49, 2307.65 examples/s]Tokenizing train:  33%|███▎      | 56577/170420 [00:23<00:48, 2368.37 examples/s]Tokenizing train:  33%|███▎      | 56833/170420 [00:23<00:46, 2417.30 examples/s]Tokenizing train:  34%|███▎      | 57160/170420 [00:23<00:48, 2325.03 examples/s]Tokenizing train:  34%|███▎      | 57413/170420 [00:23<00:47, 2375.79 examples/s]Tokenizing train:  34%|███▍      | 57668/170420 [00:23<00:46, 2421.11 examples/s]Tokenizing train:  34%|███▍      | 57923/170420 [00:24<00:45, 2452.58 examples/s]Tokenizing train:  34%|███▍      | 58248/170420 [00:24<00:47, 2341.65 examples/s]Tokenizing train:  34%|███▍      | 58502/170420 [00:24<00:46, 2390.09 examples/s]Tokenizing train:  34%|███▍      | 58757/170420 [00:24<00:45, 2429.20 examples/s]Tokenizing train:  35%|███▍      | 59042/170420 [00:24<00:49, 2231.41 examples/s]Tokenizing train:  35%|███▍      | 59300/170420 [00:24<00:54, 2050.15 examples/s]Tokenizing train:  35%|███▍      | 59566/170420 [00:24<00:56, 1955.87 examples/s]Tokenizing train:  35%|███▌      | 59830/170420 [00:25<00:58, 1890.86 examples/s]Tokenizing train:  35%|███▌      | 60084/170420 [00:25<01:03, 1725.67 examples/s]Tokenizing train:  35%|███▌      | 60349/170420 [00:25<01:03, 1736.13 examples/s]Tokenizing train:  36%|███▌      | 60614/170420 [00:25<01:03, 1741.64 examples/s]Tokenizing train:  36%|███▌      | 60795/170420 [00:25<01:02, 1753.40 examples/s]Tokenizing train:  36%|███▌      | 60983/170420 [00:25<01:01, 1781.20 examples/s]Tokenizing train:  36%|███▌      | 61190/170420 [00:25<01:06, 1640.57 examples/s]Tokenizing train:  36%|███▌      | 61365/170420 [00:25<01:05, 1665.43 examples/s]Tokenizing train:  36%|███▌      | 61540/170420 [00:26<01:04, 1685.11 examples/s]Tokenizing train:  36%|███▌      | 61716/170420 [00:26<01:03, 1701.86 examples/s]Tokenizing train:  36%|███▋      | 61896/170420 [00:26<01:02, 1723.66 examples/s]Tokenizing train:  36%|███▋      | 62104/170420 [00:26<01:07, 1596.20 examples/s]Tokenizing train:  37%|███▋      | 62277/170420 [00:26<01:06, 1628.63 examples/s]Tokenizing train:  37%|███▋      | 62448/170420 [00:26<01:05, 1649.72 examples/s]Tokenizing train:  37%|███▋      | 62624/170420 [00:26<01:04, 1676.49 examples/s]Tokenizing train:  37%|███▋      | 62805/170420 [00:26<01:02, 1713.33 examples/s]Tokenizing train:  37%|███▋      | 62979/170420 [00:26<01:02, 1717.97 examples/s]Tokenizing train:  37%|███▋      | 63178/170420 [00:27<01:08, 1565.23 examples/s]Tokenizing train:  37%|███▋      | 63357/170420 [00:27<01:25, 1257.09 examples/s]Tokenizing train:  37%|███▋      | 63533/170420 [00:27<01:18, 1368.70 examples/s]Tokenizing train:  37%|███▋      | 63710/170420 [00:27<01:12, 1464.99 examples/s]Tokenizing train:  37%|███▋      | 63890/170420 [00:27<01:08, 1548.77 examples/s]Tokenizing train:  38%|███▊      | 64105/170420 [00:27<01:10, 1503.59 examples/s]Tokenizing train:  38%|███▊      | 64280/170420 [00:27<01:07, 1564.95 examples/s]Tokenizing train:  38%|███▊      | 64456/170420 [00:27<01:05, 1614.02 examples/s]Tokenizing train:  38%|███▊      | 64635/170420 [00:28<01:03, 1660.49 examples/s]Tokenizing train:  38%|███▊      | 64813/170420 [00:28<01:02, 1692.59 examples/s]Tokenizing train:  38%|███▊      | 64994/170420 [00:28<01:01, 1724.73 examples/s]Tokenizing train:  38%|███▊      | 65198/170420 [00:28<01:06, 1580.74 examples/s]Tokenizing train:  38%|███▊      | 65370/170420 [00:28<01:04, 1616.77 examples/s]Tokenizing train:  38%|███▊      | 65546/170420 [00:28<01:03, 1653.34 examples/s]Tokenizing train:  39%|███▊      | 65725/170420 [00:28<01:02, 1687.82 examples/s]Tokenizing train:  39%|███▊      | 65904/170420 [00:28<01:00, 1714.54 examples/s]Tokenizing train:  39%|███▉      | 66114/170420 [00:28<01:05, 1593.08 examples/s]Tokenizing train:  39%|███▉      | 66287/170420 [00:29<01:03, 1628.28 examples/s]Tokenizing train:  39%|███▉      | 66466/170420 [00:29<01:02, 1669.51 examples/s]Tokenizing train:  39%|███▉      | 66649/170420 [00:29<01:00, 1713.03 examples/s]Tokenizing train:  39%|███▉      | 66832/170420 [00:29<00:59, 1742.30 examples/s]Tokenizing train:  39%|███▉      | 67087/170420 [00:29<01:03, 1629.32 examples/s]Tokenizing train:  39%|███▉      | 67260/170420 [00:29<01:02, 1653.06 examples/s]Tokenizing train:  40%|███▉      | 67436/170420 [00:29<01:01, 1681.46 examples/s]Tokenizing train:  40%|███▉      | 67615/170420 [00:29<01:00, 1710.13 examples/s]Tokenizing train:  40%|███▉      | 67794/170420 [00:29<00:59, 1729.13 examples/s]Tokenizing train:  40%|███▉      | 67973/170420 [00:29<00:58, 1745.20 examples/s]Tokenizing train:  40%|████      | 68173/170420 [00:30<01:04, 1584.74 examples/s]Tokenizing train:  40%|████      | 68347/170420 [00:30<01:02, 1622.63 examples/s]Tokenizing train:  40%|████      | 68529/170420 [00:30<01:00, 1672.39 examples/s]Tokenizing train:  40%|████      | 68704/170420 [00:30<01:00, 1688.55 examples/s]Tokenizing train:  40%|████      | 68876/170420 [00:30<00:59, 1693.67 examples/s]Tokenizing train:  41%|████      | 69085/170420 [00:30<01:04, 1561.83 examples/s]Tokenizing train:  41%|████      | 69256/170420 [00:30<01:03, 1597.39 examples/s]Tokenizing train:  41%|████      | 69437/170420 [00:30<01:01, 1655.02 examples/s]Tokenizing train:  41%|████      | 69616/170420 [00:31<00:59, 1691.42 examples/s]Tokenizing train:  41%|████      | 69798/170420 [00:31<00:58, 1723.81 examples/s]Tokenizing train:  41%|████      | 69978/170420 [00:31<00:57, 1745.46 examples/s]Tokenizing train:  41%|████      | 70181/170420 [00:31<01:03, 1588.43 examples/s]Tokenizing train:  41%|████▏     | 70350/170420 [00:31<01:02, 1612.46 examples/s]Tokenizing train:  41%|████▏     | 70524/170420 [00:31<01:00, 1646.48 examples/s]Tokenizing train:  41%|████▏     | 70703/170420 [00:31<00:59, 1682.22 examples/s]Tokenizing train:  42%|████▏     | 70880/170420 [00:31<00:58, 1704.21 examples/s]Tokenizing train:  42%|████▏     | 71084/170420 [00:31<01:03, 1568.08 examples/s]Tokenizing train:  42%|████▏     | 71252/170420 [00:32<01:02, 1595.11 examples/s]Tokenizing train:  42%|████▏     | 71423/170420 [00:32<01:00, 1624.51 examples/s]Tokenizing train:  42%|████▏     | 71595/170420 [00:32<00:59, 1647.12 examples/s]Tokenizing train:  42%|████▏     | 71769/170420 [00:32<00:58, 1672.84 examples/s]Tokenizing train:  42%|████▏     | 71946/170420 [00:32<00:58, 1697.28 examples/s]Tokenizing train:  42%|████▏     | 72169/170420 [00:32<01:02, 1561.21 examples/s]Tokenizing train:  42%|████▏     | 72346/170420 [00:32<01:00, 1614.37 examples/s]Tokenizing train:  43%|████▎     | 72524/170420 [00:32<00:59, 1656.73 examples/s]Tokenizing train:  43%|████▎     | 72704/170420 [00:32<00:57, 1694.67 examples/s]Tokenizing train:  43%|████▎     | 72886/170420 [00:32<00:56, 1726.31 examples/s]Tokenizing train:  43%|████▎     | 73094/170420 [00:33<01:01, 1593.93 examples/s]Tokenizing train:  43%|████▎     | 73267/170420 [00:33<00:59, 1625.73 examples/s]Tokenizing train:  43%|████▎     | 73437/170420 [00:33<00:59, 1642.45 examples/s]Tokenizing train:  43%|████▎     | 73608/170420 [00:33<00:58, 1657.94 examples/s]Tokenizing train:  43%|████▎     | 73791/170420 [00:33<01:05, 1483.96 examples/s]Tokenizing train:  43%|████▎     | 73983/170420 [00:33<01:16, 1260.79 examples/s]Tokenizing train:  44%|████▎     | 74139/170420 [00:33<01:30, 1065.47 examples/s]Tokenizing train:  44%|████▎     | 74280/170420 [00:34<01:33, 1025.32 examples/s]Tokenizing train:  44%|████▎     | 74423/170420 [00:34<01:36, 999.66 examples/s] Tokenizing train:  44%|████▍     | 74565/170420 [00:34<01:37, 981.05 examples/s]Tokenizing train:  44%|████▍     | 74708/170420 [00:34<01:38, 969.76 examples/s]Tokenizing train:  44%|████▍     | 74850/170420 [00:34<01:39, 958.74 examples/s]Tokenizing train:  44%|████▍     | 74994/170420 [00:34<01:39, 955.15 examples/s]Tokenizing train:  44%|████▍     | 75093/170420 [00:35<01:51, 852.12 examples/s]Tokenizing train:  44%|████▍     | 75189/170420 [00:35<01:49, 872.06 examples/s]Tokenizing train:  44%|████▍     | 75285/170420 [00:35<01:46, 890.56 examples/s]Tokenizing train:  44%|████▍     | 75380/170420 [00:35<01:45, 901.97 examples/s]Tokenizing train:  44%|████▍     | 75473/170420 [00:35<01:44, 906.72 examples/s]Tokenizing train:  44%|████▍     | 75567/170420 [00:35<01:43, 914.18 examples/s]Tokenizing train:  44%|████▍     | 75662/170420 [00:35<01:42, 920.58 examples/s]Tokenizing train:  44%|████▍     | 75759/170420 [00:35<01:41, 930.49 examples/s]Tokenizing train:  45%|████▍     | 75854/170420 [00:35<01:41, 934.25 examples/s]Tokenizing train:  45%|████▍     | 75948/170420 [00:35<01:41, 934.43 examples/s]Tokenizing train:  45%|████▍     | 76046/170420 [00:36<01:56, 812.39 examples/s]Tokenizing train:  45%|████▍     | 76140/170420 [00:36<01:51, 842.72 examples/s]Tokenizing train:  45%|████▍     | 76234/170420 [00:36<01:48, 866.40 examples/s]Tokenizing train:  45%|████▍     | 76330/170420 [00:36<01:45, 890.51 examples/s]Tokenizing train:  45%|████▍     | 76426/170420 [00:36<01:43, 907.61 examples/s]Tokenizing train:  45%|████▍     | 76521/170420 [00:36<01:42, 916.64 examples/s]Tokenizing train:  45%|████▍     | 76616/170420 [00:36<01:41, 922.46 examples/s]Tokenizing train:  45%|████▌     | 76712/170420 [00:36<01:40, 930.26 examples/s]Tokenizing train:  45%|████▌     | 76808/170420 [00:36<01:40, 934.29 examples/s]Tokenizing train:  45%|████▌     | 76903/170420 [00:37<01:39, 935.64 examples/s]Tokenizing train:  45%|████▌     | 76999/170420 [00:37<01:39, 940.93 examples/s]Tokenizing train:  45%|████▌     | 77138/170420 [00:37<01:53, 820.35 examples/s]Tokenizing train:  45%|████▌     | 77233/170420 [00:37<01:49, 850.42 examples/s]Tokenizing train:  45%|████▌     | 77329/170420 [00:37<01:46, 876.39 examples/s]Tokenizing train:  45%|████▌     | 77426/170420 [00:37<01:43, 896.46 examples/s]Tokenizing train:  45%|████▌     | 77521/170420 [00:37<01:42, 908.89 examples/s]Tokenizing train:  46%|████▌     | 77617/170420 [00:37<01:40, 919.04 examples/s]Tokenizing train:  46%|████▌     | 77714/170420 [00:37<01:39, 930.87 examples/s]Tokenizing train:  46%|████▌     | 77810/170420 [00:38<01:39, 934.80 examples/s]Tokenizing train:  46%|████▌     | 77905/170420 [00:38<01:38, 937.08 examples/s]Tokenizing train:  46%|████▌     | 78000/170420 [00:38<01:53, 815.79 examples/s]Tokenizing train:  46%|████▌     | 78095/170420 [00:38<01:49, 846.31 examples/s]Tokenizing train:  46%|████▌     | 78189/170420 [00:38<01:46, 869.37 examples/s]Tokenizing train:  46%|████▌     | 78284/170420 [00:38<01:43, 890.84 examples/s]Tokenizing train:  46%|████▌     | 78381/170420 [00:38<01:41, 909.43 examples/s]Tokenizing train:  46%|████▌     | 78477/170420 [00:38<01:39, 920.42 examples/s]Tokenizing train:  46%|████▌     | 78572/170420 [00:38<01:39, 926.91 examples/s]Tokenizing train:  46%|████▌     | 78668/170420 [00:39<01:38, 931.72 examples/s]Tokenizing train:  46%|████▌     | 78763/170420 [00:39<01:38, 934.69 examples/s]Tokenizing train:  46%|████▋     | 78857/170420 [00:39<01:38, 932.91 examples/s]Tokenizing train:  46%|████▋     | 78951/170420 [00:39<01:38, 933.17 examples/s]Tokenizing train:  46%|████▋     | 79046/170420 [00:39<01:52, 809.22 examples/s]Tokenizing train:  46%|████▋     | 79140/170420 [00:39<01:48, 841.83 examples/s]Tokenizing train:  46%|████▋     | 79235/170420 [00:39<01:45, 868.33 examples/s]Tokenizing train:  47%|████▋     | 79331/170420 [00:39<01:42, 891.75 examples/s]Tokenizing train:  47%|████▋     | 79426/170420 [00:39<01:40, 904.77 examples/s]Tokenizing train:  47%|████▋     | 79521/170420 [00:39<01:39, 917.28 examples/s]Tokenizing train:  47%|████▋     | 79615/170420 [00:40<01:38, 919.99 examples/s]Tokenizing train:  47%|████▋     | 79709/170420 [00:40<01:38, 922.18 examples/s]Tokenizing train:  47%|████▋     | 79805/170420 [00:40<01:37, 928.67 examples/s]Tokenizing train:  47%|████▋     | 79901/170420 [00:40<01:36, 934.84 examples/s]Tokenizing train:  47%|████▋     | 79996/170420 [00:40<01:36, 937.00 examples/s]Tokenizing train:  47%|████▋     | 80092/170420 [00:40<01:52, 805.84 examples/s]Tokenizing train:  47%|████▋     | 80186/170420 [00:40<01:47, 839.74 examples/s]Tokenizing train:  47%|████▋     | 80280/170420 [00:40<01:44, 866.65 examples/s]Tokenizing train:  47%|████▋     | 80375/170420 [00:40<01:41, 887.36 examples/s]Tokenizing train:  47%|████▋     | 80468/170420 [00:41<01:40, 897.04 examples/s]Tokenizing train:  47%|████▋     | 80563/170420 [00:41<01:38, 908.98 examples/s]Tokenizing train:  47%|████▋     | 80657/170420 [00:41<01:37, 917.14 examples/s]Tokenizing train:  47%|████▋     | 80753/170420 [00:41<01:36, 924.62 examples/s]Tokenizing train:  47%|████▋     | 80849/170420 [00:41<01:35, 933.88 examples/s]Tokenizing train:  47%|████▋     | 80944/170420 [00:41<01:35, 934.09 examples/s]Tokenizing train:  48%|████▊     | 81047/170420 [00:41<01:49, 813.21 examples/s]Tokenizing train:  48%|████▊     | 81141/170420 [00:41<01:45, 844.90 examples/s]Tokenizing train:  48%|████▊     | 81236/170420 [00:41<01:42, 871.38 examples/s]Tokenizing train:  48%|████▊     | 81329/170420 [00:42<01:40, 886.50 examples/s]Tokenizing train:  48%|████▊     | 81424/170420 [00:42<01:38, 903.11 examples/s]Tokenizing train:  48%|████▊     | 81519/170420 [00:42<01:37, 916.05 examples/s]Tokenizing train:  48%|████▊     | 81614/170420 [00:42<01:36, 921.47 examples/s]Tokenizing train:  48%|████▊     | 81710/170420 [00:42<01:35, 929.71 examples/s]Tokenizing train:  48%|████▊     | 81805/170420 [00:42<01:34, 932.99 examples/s]Tokenizing train:  48%|████▊     | 81899/170420 [00:42<01:35, 929.46 examples/s]Tokenizing train:  48%|████▊     | 81994/170420 [00:42<01:34, 931.25 examples/s]Tokenizing train:  48%|████▊     | 82093/170420 [00:42<01:49, 806.46 examples/s]Tokenizing train:  48%|████▊     | 82186/170420 [00:42<01:45, 837.31 examples/s]Tokenizing train:  48%|████▊     | 82278/170420 [00:43<01:42, 859.27 examples/s]Tokenizing train:  48%|████▊     | 82372/170420 [00:43<01:40, 879.55 examples/s]Tokenizing train:  48%|████▊     | 82465/170420 [00:43<01:38, 892.76 examples/s]Tokenizing train:  48%|████▊     | 82559/170420 [00:43<01:37, 902.95 examples/s]Tokenizing train:  49%|████▊     | 82655/170420 [00:43<01:35, 915.28 examples/s]Tokenizing train:  49%|████▊     | 82750/170420 [00:43<01:35, 920.02 examples/s]Tokenizing train:  49%|████▊     | 82846/170420 [00:43<01:34, 928.44 examples/s]Tokenizing train:  49%|████▊     | 82942/170420 [00:43<01:33, 934.58 examples/s]Tokenizing train:  49%|████▊     | 83046/170420 [00:43<01:55, 754.00 examples/s]Tokenizing train:  49%|████▉     | 83138/170420 [00:44<01:49, 793.91 examples/s]Tokenizing train:  49%|████▉     | 83231/170420 [00:44<01:45, 827.86 examples/s]Tokenizing train:  49%|████▉     | 83323/170420 [00:44<01:42, 850.68 examples/s]Tokenizing train:  49%|████▉     | 83417/170420 [00:44<01:39, 872.97 examples/s]Tokenizing train:  49%|████▉     | 83512/170420 [00:44<01:37, 891.68 examples/s]Tokenizing train:  49%|████▉     | 83606/170420 [00:44<01:36, 903.44 examples/s]Tokenizing train:  49%|████▉     | 83700/170420 [00:44<01:35, 912.08 examples/s]Tokenizing train:  49%|████▉     | 83795/170420 [00:44<01:34, 920.31 examples/s]Tokenizing train:  49%|████▉     | 83889/170420 [00:44<01:33, 925.59 examples/s]Tokenizing train:  49%|████▉     | 84000/170420 [00:45<01:47, 805.90 examples/s]Tokenizing train:  49%|████▉     | 84094/170420 [00:45<01:43, 836.68 examples/s]Tokenizing train:  49%|████▉     | 84187/170420 [00:45<01:40, 859.51 examples/s]Tokenizing train:  49%|████▉     | 84283/170420 [00:45<01:37, 885.58 examples/s]Tokenizing train:  50%|████▉     | 84377/170420 [00:45<01:36, 896.19 examples/s]Tokenizing train:  50%|████▉     | 84471/170420 [00:45<01:34, 906.28 examples/s]Tokenizing train:  50%|████▉     | 84564/170420 [00:45<01:34, 911.70 examples/s]Tokenizing train:  50%|████▉     | 84659/170420 [00:45<01:33, 921.85 examples/s]Tokenizing train:  50%|████▉     | 84754/170420 [00:45<01:32, 927.96 examples/s]Tokenizing train:  50%|████▉     | 84848/170420 [00:45<01:31, 930.21 examples/s]Tokenizing train:  50%|████▉     | 84942/170420 [00:46<01:31, 929.23 examples/s]Tokenizing train:  50%|████▉     | 85047/170420 [00:46<01:45, 810.57 examples/s]Tokenizing train:  50%|████▉     | 85139/170420 [00:46<01:41, 837.82 examples/s]Tokenizing train:  50%|█████     | 85233/170420 [00:46<01:38, 862.36 examples/s]Tokenizing train:  50%|█████     | 85327/170420 [00:46<01:36, 883.02 examples/s]Tokenizing train:  50%|█████     | 85421/170420 [00:46<01:34, 897.66 examples/s]Tokenizing train:  50%|█████     | 85516/170420 [00:46<01:33, 911.61 examples/s]Tokenizing train:  50%|█████     | 85612/170420 [00:46<01:32, 921.58 examples/s]Tokenizing train:  50%|█████     | 85707/170420 [00:46<01:31, 926.94 examples/s]Tokenizing train:  50%|█████     | 85802/170420 [00:47<01:30, 930.86 examples/s]Tokenizing train:  50%|█████     | 85899/170420 [00:47<01:30, 938.57 examples/s]Tokenizing train:  50%|█████     | 85996/170420 [00:47<01:29, 944.51 examples/s]Tokenizing train:  51%|█████     | 86092/170420 [00:47<01:44, 810.13 examples/s]Tokenizing train:  51%|█████     | 86186/170420 [00:47<01:40, 841.80 examples/s]Tokenizing train:  51%|█████     | 86280/170420 [00:47<01:36, 867.63 examples/s]Tokenizing train:  51%|█████     | 86375/170420 [00:47<01:34, 889.04 examples/s]Tokenizing train:  51%|█████     | 86471/170420 [00:47<01:32, 903.45 examples/s]Tokenizing train:  51%|█████     | 86566/170420 [00:47<01:31, 913.80 examples/s]Tokenizing train:  51%|█████     | 86663/170420 [00:48<01:30, 926.37 examples/s]Tokenizing train:  51%|█████     | 86805/170420 [00:48<01:29, 929.50 examples/s]Tokenizing train:  51%|█████     | 86899/170420 [00:48<01:29, 929.37 examples/s]Tokenizing train:  51%|█████     | 86995/170420 [00:48<01:29, 934.99 examples/s]Tokenizing train:  51%|█████     | 87091/170420 [00:48<01:43, 806.53 examples/s]Tokenizing train:  51%|█████     | 87186/170420 [00:48<01:39, 839.56 examples/s]Tokenizing train:  51%|█████     | 87281/170420 [00:48<01:35, 866.24 examples/s]Tokenizing train:  51%|█████▏    | 87377/170420 [00:48<01:33, 889.49 examples/s]Tokenizing train:  51%|█████▏    | 87473/170420 [00:48<01:31, 906.05 examples/s]Tokenizing train:  51%|█████▏    | 87568/170420 [00:49<01:30, 915.95 examples/s]Tokenizing train:  51%|█████▏    | 87663/170420 [00:49<01:29, 922.60 examples/s]Tokenizing train:  51%|█████▏    | 87759/170420 [00:49<01:28, 930.64 examples/s]Tokenizing train:  52%|█████▏    | 87855/170420 [00:49<01:28, 934.12 examples/s]Tokenizing train:  52%|█████▏    | 87951/170420 [00:49<01:27, 939.60 examples/s]Tokenizing train:  52%|█████▏    | 88046/170420 [00:49<01:41, 811.79 examples/s]Tokenizing train:  52%|█████▏    | 88140/170420 [00:49<01:37, 845.29 examples/s]Tokenizing train:  52%|█████▏    | 88234/170420 [00:49<01:34, 867.92 examples/s]Tokenizing train:  52%|█████▏    | 88331/170420 [00:49<01:32, 892.06 examples/s]Tokenizing train:  52%|█████▏    | 88425/170420 [00:50<01:31, 900.53 examples/s]Tokenizing train:  52%|█████▏    | 88521/170420 [00:50<01:29, 912.85 examples/s]Tokenizing train:  52%|█████▏    | 88616/170420 [00:50<01:28, 921.40 examples/s]Tokenizing train:  52%|█████▏    | 88711/170420 [00:50<01:28, 927.60 examples/s]Tokenizing train:  52%|█████▏    | 88806/170420 [00:50<01:27, 932.80 examples/s]Tokenizing train:  52%|█████▏    | 88902/170420 [00:50<01:26, 938.17 examples/s]Tokenizing train:  52%|█████▏    | 88998/170420 [00:50<01:26, 943.35 examples/s]Tokenizing train:  52%|█████▏    | 89139/170420 [00:50<01:38, 823.59 examples/s]Tokenizing train:  52%|█████▏    | 89234/170420 [00:50<01:35, 853.02 examples/s]Tokenizing train:  52%|█████▏    | 89329/170420 [00:51<01:32, 874.66 examples/s]Tokenizing train:  52%|█████▏    | 89423/170420 [00:51<01:30, 891.85 examples/s]Tokenizing train:  53%|█████▎    | 89518/170420 [00:51<01:29, 907.01 examples/s]Tokenizing train:  53%|█████▎    | 89614/170420 [00:51<01:27, 919.67 examples/s]Tokenizing train:  53%|█████▎    | 89708/170420 [00:51<01:27, 922.66 examples/s]Tokenizing train:  53%|█████▎    | 89802/170420 [00:51<01:27, 925.83 examples/s]Tokenizing train:  53%|█████▎    | 89944/170420 [00:51<01:26, 930.63 examples/s]Tokenizing train:  53%|█████▎    | 90046/170420 [00:51<01:38, 817.05 examples/s]Tokenizing train:  53%|█████▎    | 90140/170420 [00:51<01:34, 845.40 examples/s]Tokenizing train:  53%|█████▎    | 90236/170420 [00:52<01:32, 871.04 examples/s]Tokenizing train:  53%|█████▎    | 90332/170420 [00:52<01:29, 891.95 examples/s]Tokenizing train:  53%|█████▎    | 90428/170420 [00:52<01:28, 906.46 examples/s]Tokenizing train:  53%|█████▎    | 90524/170420 [00:52<01:27, 917.63 examples/s]Tokenizing train:  53%|█████▎    | 90620/170420 [00:52<01:26, 926.95 examples/s]Tokenizing train:  53%|█████▎    | 90716/170420 [00:52<01:25, 934.04 examples/s]Tokenizing train:  53%|█████▎    | 90811/170420 [00:52<01:25, 934.81 examples/s]Tokenizing train:  53%|█████▎    | 90907/170420 [00:52<01:24, 937.71 examples/s]Tokenizing train:  53%|█████▎    | 91047/170420 [00:52<01:35, 830.38 examples/s]Tokenizing train:  53%|█████▎    | 91140/170420 [00:53<01:32, 853.69 examples/s]Tokenizing train:  54%|█████▎    | 91235/170420 [00:53<01:30, 877.16 examples/s]Tokenizing train:  54%|█████▎    | 91330/170420 [00:53<01:28, 893.29 examples/s]Tokenizing train:  54%|█████▎    | 91425/170420 [00:53<01:27, 907.71 examples/s]Tokenizing train:  54%|█████▎    | 91521/170420 [00:53<01:25, 921.32 examples/s]Tokenizing train:  54%|█████▍    | 91616/170420 [00:53<01:25, 925.13 examples/s]Tokenizing train:  54%|█████▍    | 91712/170420 [00:53<01:24, 932.40 examples/s]Tokenizing train:  54%|█████▍    | 91808/170420 [00:53<01:23, 938.53 examples/s]Tokenizing train:  54%|█████▍    | 91903/170420 [00:53<01:23, 938.18 examples/s]Tokenizing train:  54%|█████▍    | 91999/170420 [00:53<01:23, 940.95 examples/s]Tokenizing train:  54%|█████▍    | 92140/170420 [00:54<01:35, 823.08 examples/s]Tokenizing train:  54%|█████▍    | 92233/170420 [00:54<01:32, 848.05 examples/s]Tokenizing train:  54%|█████▍    | 92329/170420 [00:54<01:29, 873.79 examples/s]Tokenizing train:  54%|█████▍    | 92423/170420 [00:54<01:27, 889.99 examples/s]Tokenizing train:  54%|█████▍    | 92517/170420 [00:54<01:26, 903.03 examples/s]Tokenizing train:  54%|█████▍    | 92614/170420 [00:54<01:24, 917.57 examples/s]Tokenizing train:  54%|█████▍    | 92710/170420 [00:54<01:23, 927.03 examples/s]Tokenizing train:  54%|█████▍    | 92806/170420 [00:54<01:23, 934.07 examples/s]Tokenizing train:  55%|█████▍    | 92902/170420 [00:54<01:22, 937.66 examples/s]Tokenizing train:  55%|█████▍    | 92998/170420 [00:55<01:22, 940.55 examples/s]Tokenizing train:  55%|█████▍    | 93138/170420 [00:55<01:34, 821.01 examples/s]Tokenizing train:  55%|█████▍    | 93233/170420 [00:55<01:30, 850.55 examples/s]Tokenizing train:  55%|█████▍    | 93329/170420 [00:55<01:27, 877.52 examples/s]Tokenizing train:  55%|█████▍    | 93424/170420 [00:55<01:26, 893.80 examples/s]Tokenizing train:  55%|█████▍    | 93521/170420 [00:55<01:24, 911.25 examples/s]Tokenizing train:  55%|█████▍    | 93617/170420 [00:55<01:23, 922.17 examples/s]Tokenizing train:  55%|█████▍    | 93712/170420 [00:55<01:22, 925.76 examples/s]Tokenizing train:  55%|█████▌    | 93807/170420 [00:55<01:22, 928.14 examples/s]Tokenizing train:  55%|█████▌    | 93902/170420 [00:56<01:22, 931.20 examples/s]Tokenizing train:  55%|█████▌    | 93998/170420 [00:56<01:21, 938.41 examples/s]Tokenizing train:  55%|█████▌    | 94095/170420 [00:56<01:33, 815.12 examples/s]Tokenizing train:  55%|█████▌    | 94187/170420 [00:56<01:30, 841.65 examples/s]Tokenizing train:  55%|█████▌    | 94283/170420 [00:56<01:27, 870.03 examples/s]Tokenizing train:  55%|█████▌    | 94378/170420 [00:56<01:25, 890.08 examples/s]Tokenizing train:  55%|█████▌    | 94472/170420 [00:56<01:24, 901.70 examples/s]Tokenizing train:  55%|█████▌    | 94567/170420 [00:56<01:22, 914.25 examples/s]Tokenizing train:  56%|█████▌    | 94664/170420 [00:56<01:21, 928.01 examples/s]Tokenizing train:  56%|█████▌    | 94759/170420 [00:57<01:21, 932.48 examples/s]Tokenizing train:  56%|█████▌    | 94856/170420 [00:57<01:20, 941.89 examples/s]Tokenizing train:  56%|█████▌    | 94953/170420 [00:57<01:19, 945.67 examples/s]Tokenizing train:  56%|█████▌    | 95090/170420 [00:57<01:31, 822.28 examples/s]Tokenizing train:  56%|█████▌    | 95182/170420 [00:57<01:29, 843.98 examples/s]Tokenizing train:  56%|█████▌    | 95277/170420 [00:57<01:26, 867.24 examples/s]Tokenizing train:  56%|█████▌    | 95370/170420 [00:57<01:25, 882.78 examples/s]Tokenizing train:  56%|█████▌    | 95467/170420 [00:57<01:22, 904.39 examples/s]Tokenizing train:  56%|█████▌    | 95563/170420 [00:57<01:21, 917.80 examples/s]Tokenizing train:  56%|█████▌    | 95657/170420 [00:58<01:20, 923.14 examples/s]Tokenizing train:  56%|█████▌    | 95752/170420 [00:58<01:20, 927.76 examples/s]Tokenizing train:  56%|█████▌    | 95849/170420 [00:58<01:19, 936.53 examples/s]Tokenizing train:  56%|█████▋    | 95944/170420 [00:58<01:19, 937.42 examples/s]Tokenizing train:  56%|█████▋    | 96047/170420 [00:58<01:31, 814.54 examples/s]Tokenizing train:  56%|█████▋    | 96139/170420 [00:58<01:28, 840.27 examples/s]Tokenizing train:  56%|█████▋    | 96231/170420 [00:58<01:26, 858.42 examples/s]Tokenizing train:  57%|█████▋    | 96326/170420 [00:58<01:24, 880.46 examples/s]Tokenizing train:  57%|█████▋    | 96421/170420 [00:58<01:22, 896.87 examples/s]Tokenizing train:  57%|█████▋    | 96515/170420 [00:59<01:21, 906.44 examples/s]Tokenizing train:  57%|█████▋    | 96609/170420 [00:59<01:20, 912.91 examples/s]Tokenizing train:  57%|█████▋    | 96704/170420 [00:59<01:20, 921.42 examples/s]Tokenizing train:  57%|█████▋    | 96797/170420 [00:59<01:19, 923.38 examples/s]Tokenizing train:  57%|█████▋    | 96891/170420 [00:59<01:19, 925.87 examples/s]Tokenizing train:  57%|█████▋    | 96988/170420 [00:59<01:18, 935.96 examples/s]Tokenizing train:  57%|█████▋    | 97092/170420 [00:59<01:30, 806.64 examples/s]Tokenizing train:  57%|█████▋    | 97187/170420 [00:59<01:27, 840.10 examples/s]Tokenizing train:  57%|█████▋    | 97282/170420 [00:59<01:24, 869.12 examples/s]Tokenizing train:  57%|█████▋    | 97375/170420 [01:00<01:22, 885.32 examples/s]Tokenizing train:  57%|█████▋    | 97471/170420 [01:00<01:20, 901.92 examples/s]Tokenizing train:  57%|█████▋    | 97566/170420 [01:00<01:19, 914.11 examples/s]Tokenizing train:  57%|█████▋    | 97663/170420 [01:00<01:18, 926.45 examples/s]Tokenizing train:  57%|█████▋    | 97759/170420 [01:00<01:17, 932.62 examples/s]Tokenizing train:  57%|█████▋    | 97856/170420 [01:00<01:17, 941.61 examples/s]Tokenizing train:  57%|█████▋    | 97952/170420 [01:00<01:16, 942.07 examples/s]Tokenizing train:  58%|█████▊    | 98091/170420 [01:00<01:28, 818.13 examples/s]Tokenizing train:  58%|█████▊    | 98184/170420 [01:00<01:25, 842.84 examples/s]Tokenizing train:  58%|█████▊    | 98278/170420 [01:01<01:23, 865.41 examples/s]Tokenizing train:  58%|█████▊    | 98370/170420 [01:01<01:21, 879.17 examples/s]Tokenizing train:  58%|█████▊    | 98467/170420 [01:01<01:19, 899.69 examples/s]Tokenizing train:  58%|█████▊    | 98562/170420 [01:01<01:18, 912.61 examples/s]Tokenizing train:  58%|█████▊    | 98657/170420 [01:01<01:17, 920.40 examples/s]Tokenizing train:  58%|█████▊    | 98796/170420 [01:01<01:17, 920.21 examples/s]Tokenizing train:  58%|█████▊    | 98961/170420 [01:01<01:04, 1112.06 examples/s]Tokenizing train:  58%|█████▊    | 99137/170420 [01:01<00:57, 1249.92 examples/s]Tokenizing train:  58%|█████▊    | 99414/170420 [01:01<00:42, 1667.03 examples/s]Tokenizing train:  58%|█████▊    | 99693/170420 [01:01<00:35, 1981.21 examples/s]Tokenizing train:  59%|█████▊    | 99973/170420 [01:02<00:31, 2211.80 examples/s]Tokenizing train:  59%|█████▉    | 100199/170420 [01:02<00:31, 2224.34 examples/s]Tokenizing train:  59%|█████▉    | 100478/170420 [01:02<00:29, 2389.73 examples/s]Tokenizing train:  59%|█████▉    | 100756/170420 [01:02<00:27, 2503.01 examples/s]Tokenizing train:  59%|█████▉    | 101139/170420 [01:02<00:27, 2476.17 examples/s]Tokenizing train:  60%|█████▉    | 101416/170420 [01:02<00:27, 2552.78 examples/s]Tokenizing train:  60%|█████▉    | 101693/170420 [01:02<00:26, 2611.83 examples/s]Tokenizing train:  60%|█████▉    | 101969/170420 [01:02<00:25, 2652.44 examples/s]Tokenizing train:  60%|██████    | 102333/170420 [01:03<00:26, 2564.68 examples/s]Tokenizing train:  60%|██████    | 102612/170420 [01:03<00:25, 2622.51 examples/s]Tokenizing train:  60%|██████    | 102894/170420 [01:03<00:25, 2675.08 examples/s]Tokenizing train:  61%|██████    | 103276/170420 [01:03<00:26, 2576.46 examples/s]Tokenizing train:  61%|██████    | 103554/170420 [01:03<00:25, 2625.23 examples/s]Tokenizing train:  61%|██████    | 103834/170420 [01:03<00:24, 2668.90 examples/s]Tokenizing train:  61%|██████    | 104195/170420 [01:03<00:25, 2570.99 examples/s]Tokenizing train:  61%|██████▏   | 104475/170420 [01:03<00:25, 2625.39 examples/s]Tokenizing train:  61%|██████▏   | 104754/170420 [01:03<00:24, 2666.60 examples/s]Tokenizing train:  62%|██████▏   | 105138/170420 [01:04<00:25, 2583.12 examples/s]Tokenizing train:  62%|██████▏   | 105418/170420 [01:04<00:24, 2636.55 examples/s]Tokenizing train:  62%|██████▏   | 105696/170420 [01:04<00:24, 2674.23 examples/s]Tokenizing train:  62%|██████▏   | 105973/170420 [01:04<00:23, 2698.84 examples/s]Tokenizing train:  62%|██████▏   | 106330/170420 [01:04<00:24, 2576.31 examples/s]Tokenizing train:  63%|██████▎   | 106606/170420 [01:04<00:24, 2620.50 examples/s]Tokenizing train:  63%|██████▎   | 106881/170420 [01:04<00:23, 2651.91 examples/s]Tokenizing train:  63%|██████▎   | 107275/170420 [01:04<00:24, 2564.93 examples/s]Tokenizing train:  63%|██████▎   | 107549/170420 [01:04<00:24, 2606.88 examples/s]Tokenizing train:  63%|██████▎   | 107827/170420 [01:05<00:23, 2649.69 examples/s]Tokenizing train:  63%|██████▎   | 108187/170420 [01:05<00:24, 2554.13 examples/s]Tokenizing train:  64%|██████▎   | 108462/170420 [01:05<00:23, 2602.20 examples/s]Tokenizing train:  64%|██████▍   | 108736/170420 [01:05<00:23, 2637.38 examples/s]Tokenizing train:  64%|██████▍   | 109136/170420 [01:05<00:24, 2550.48 examples/s]Tokenizing train:  64%|██████▍   | 109410/170420 [01:05<00:23, 2596.74 examples/s]Tokenizing train:  64%|██████▍   | 109681/170420 [01:05<00:23, 2623.69 examples/s]Tokenizing train:  65%|██████▍   | 109952/170420 [01:05<00:22, 2645.01 examples/s]Tokenizing train:  65%|██████▍   | 110308/170420 [01:06<00:23, 2541.45 examples/s]Tokenizing train:  65%|██████▍   | 110581/170420 [01:06<00:23, 2588.06 examples/s]Tokenizing train:  65%|██████▌   | 110851/170420 [01:06<00:22, 2617.96 examples/s]Tokenizing train:  65%|██████▌   | 111212/170420 [01:06<00:23, 2538.39 examples/s]Tokenizing train:  65%|██████▌   | 111489/170420 [01:06<00:22, 2595.87 examples/s]Tokenizing train:  66%|██████▌   | 111764/170420 [01:06<00:22, 2635.48 examples/s]Tokenizing train:  66%|██████▌   | 112138/170420 [01:06<00:22, 2557.89 examples/s]Tokenizing train:  66%|██████▌   | 112414/170420 [01:06<00:22, 2607.90 examples/s]Tokenizing train:  66%|██████▌   | 112690/170420 [01:06<00:21, 2646.88 examples/s]Tokenizing train:  66%|██████▋   | 112959/170420 [01:07<00:21, 2657.45 examples/s]Tokenizing train:  66%|██████▋   | 113320/170420 [01:07<00:22, 2559.07 examples/s]Tokenizing train:  67%|██████▋   | 113596/170420 [01:07<00:21, 2609.64 examples/s]Tokenizing train:  67%|██████▋   | 113873/170420 [01:07<00:21, 2651.63 examples/s]Tokenizing train:  67%|██████▋   | 114269/170420 [01:07<00:21, 2553.60 examples/s]Tokenizing train:  67%|██████▋   | 114541/170420 [01:07<00:21, 2593.04 examples/s]Tokenizing train:  67%|██████▋   | 114813/170420 [01:07<00:21, 2623.32 examples/s]Tokenizing train:  68%|██████▊   | 115171/170420 [01:07<00:21, 2533.84 examples/s]Tokenizing train:  68%|██████▊   | 115443/170420 [01:08<00:21, 2578.07 examples/s]Tokenizing train:  68%|██████▊   | 115714/170420 [01:08<00:20, 2611.52 examples/s]Tokenizing train:  68%|██████▊   | 115990/170420 [01:08<00:20, 2647.75 examples/s]Tokenizing train:  68%|██████▊   | 116350/170420 [01:08<00:21, 2550.95 examples/s]Tokenizing train:  68%|██████▊   | 116624/170420 [01:08<00:20, 2597.57 examples/s]Tokenizing train:  69%|██████▊   | 116899/170420 [01:08<00:20, 2636.09 examples/s]Tokenizing train:  69%|██████▉   | 117270/170420 [01:08<00:20, 2534.10 examples/s]Tokenizing train:  69%|██████▉   | 117541/170420 [01:08<00:20, 2576.23 examples/s]Tokenizing train:  69%|██████▉   | 117808/170420 [01:08<00:20, 2600.53 examples/s]Tokenizing train:  69%|██████▉   | 118165/170420 [01:09<00:20, 2516.32 examples/s]Tokenizing train:  69%|██████▉   | 118440/170420 [01:09<00:20, 2574.13 examples/s]Tokenizing train:  70%|██████▉   | 118715/170420 [01:09<00:19, 2618.34 examples/s]Tokenizing train:  70%|██████▉   | 118991/170420 [01:09<00:19, 2653.69 examples/s]Tokenizing train:  70%|███████   | 119350/170420 [01:09<00:20, 2552.29 examples/s]Tokenizing train:  70%|███████   | 119626/170420 [01:09<00:19, 2603.67 examples/s]Tokenizing train:  70%|███████   | 119904/170420 [01:09<00:19, 2648.67 examples/s]Tokenizing train:  71%|███████   | 120270/170420 [01:09<00:19, 2545.97 examples/s]Tokenizing train:  71%|███████   | 120541/170420 [01:10<00:19, 2585.86 examples/s]Tokenizing train:  71%|███████   | 120815/170420 [01:10<00:18, 2623.53 examples/s]Tokenizing train:  71%|███████   | 121175/170420 [01:10<00:19, 2539.22 examples/s]Tokenizing train:  71%|███████▏  | 121453/170420 [01:10<00:18, 2598.21 examples/s]Tokenizing train:  71%|███████▏  | 121729/170420 [01:10<00:18, 2638.02 examples/s]Tokenizing train:  72%|███████▏  | 122000/170420 [01:10<00:19, 2534.69 examples/s]Tokenizing train:  72%|███████▏  | 122270/170420 [01:10<00:18, 2575.77 examples/s]Tokenizing train:  72%|███████▏  | 122541/170420 [01:10<00:18, 2611.48 examples/s]Tokenizing train:  72%|███████▏  | 122811/170420 [01:10<00:18, 2633.23 examples/s]Tokenizing train:  72%|███████▏  | 123166/170420 [01:11<00:18, 2529.95 examples/s]Tokenizing train:  72%|███████▏  | 123439/170420 [01:11<00:18, 2578.81 examples/s]Tokenizing train:  73%|███████▎  | 123710/170420 [01:11<00:17, 2612.39 examples/s]Tokenizing train:  73%|███████▎  | 123982/170420 [01:11<00:17, 2639.75 examples/s]Tokenizing train:  73%|███████▎  | 124341/170420 [01:11<00:18, 2543.74 examples/s]Tokenizing train:  73%|███████▎  | 124616/170420 [01:11<00:17, 2595.12 examples/s]Tokenizing train:  73%|███████▎  | 124893/170420 [01:11<00:17, 2640.51 examples/s]Tokenizing train:  74%|███████▎  | 125272/170420 [01:11<00:17, 2546.66 examples/s]Tokenizing train:  74%|███████▎  | 125543/170420 [01:11<00:17, 2586.20 examples/s]Tokenizing train:  74%|███████▍  | 125815/170420 [01:12<00:17, 2619.40 examples/s]Tokenizing train:  74%|███████▍  | 126175/170420 [01:12<00:17, 2535.12 examples/s]Tokenizing train:  74%|███████▍  | 126449/170420 [01:12<00:17, 2583.60 examples/s]Tokenizing train:  74%|███████▍  | 126720/170420 [01:12<00:16, 2616.76 examples/s]Tokenizing train:  75%|███████▍  | 126996/170420 [01:12<00:16, 2653.42 examples/s]Tokenizing train:  75%|███████▍  | 127357/170420 [01:12<00:16, 2556.90 examples/s]Tokenizing train:  75%|███████▍  | 127630/170420 [01:12<00:16, 2599.91 examples/s]Tokenizing train:  75%|███████▌  | 127905/170420 [01:12<00:16, 2638.42 examples/s]Tokenizing train:  75%|███████▌  | 128276/170420 [01:12<00:16, 2556.44 examples/s]Tokenizing train:  75%|███████▌  | 128554/170420 [01:13<00:16, 2610.56 examples/s]Tokenizing train:  76%|███████▌  | 128830/170420 [01:13<00:15, 2648.90 examples/s]Tokenizing train:  76%|███████▌  | 129194/170420 [01:13<00:16, 2564.89 examples/s]Tokenizing train:  76%|███████▌  | 129470/170420 [01:13<00:15, 2612.71 examples/s]Tokenizing train:  76%|███████▌  | 129744/170420 [01:13<00:15, 2645.19 examples/s]Tokenizing train:  76%|███████▋  | 130013/170420 [01:13<00:17, 2327.11 examples/s]Tokenizing train:  76%|███████▋  | 130289/170420 [01:13<00:16, 2436.20 examples/s]Tokenizing train:  77%|███████▋  | 130569/170420 [01:13<00:15, 2530.90 examples/s]Tokenizing train:  77%|███████▋  | 130851/170420 [01:13<00:15, 2607.63 examples/s]Tokenizing train:  77%|███████▋  | 131217/170420 [01:14<00:15, 2542.93 examples/s]Tokenizing train:  77%|███████▋  | 131495/170420 [01:14<00:14, 2602.07 examples/s]Tokenizing train:  77%|███████▋  | 131773/170420 [01:14<00:14, 2645.86 examples/s]Tokenizing train:  78%|███████▊  | 132140/170420 [01:14<00:14, 2567.74 examples/s]Tokenizing train:  78%|███████▊  | 132418/170420 [01:14<00:14, 2619.55 examples/s]Tokenizing train:  78%|███████▊  | 132698/170420 [01:14<00:14, 2663.50 examples/s]Tokenizing train:  78%|███████▊  | 132979/170420 [01:14<00:13, 2702.81 examples/s]Tokenizing train:  78%|███████▊  | 133344/170420 [01:14<00:14, 2597.79 examples/s]Tokenizing train:  78%|███████▊  | 133625/170420 [01:15<00:13, 2652.38 examples/s]Tokenizing train:  79%|███████▊  | 133906/170420 [01:15<00:13, 2692.48 examples/s]Tokenizing train:  79%|███████▉  | 134278/170420 [01:15<00:13, 2601.01 examples/s]Tokenizing train:  79%|███████▉  | 134556/170420 [01:15<00:13, 2647.00 examples/s]Tokenizing train:  79%|███████▉  | 134834/170420 [01:15<00:13, 2678.85 examples/s]Tokenizing train:  79%|███████▉  | 135199/170420 [01:15<00:13, 2585.37 examples/s]Tokenizing train:  79%|███████▉  | 135480/170420 [01:15<00:13, 2641.35 examples/s]Tokenizing train:  80%|███████▉  | 135758/170420 [01:15<00:12, 2677.19 examples/s]Tokenizing train:  80%|███████▉  | 136138/170420 [01:16<00:13, 2587.50 examples/s]Tokenizing train:  80%|████████  | 136416/170420 [01:16<00:12, 2634.29 examples/s]Tokenizing train:  80%|████████  | 136694/170420 [01:16<00:12, 2671.44 examples/s]Tokenizing train:  80%|████████  | 136975/170420 [01:16<00:12, 2706.62 examples/s]Tokenizing train:  81%|████████  | 137343/170420 [01:16<00:12, 2608.89 examples/s]Tokenizing train:  81%|████████  | 137622/170420 [01:16<00:12, 2654.16 examples/s]Tokenizing train:  81%|████████  | 137900/170420 [01:16<00:12, 2684.11 examples/s]Tokenizing train:  81%|████████  | 138279/170420 [01:16<00:12, 2592.68 examples/s]Tokenizing train:  81%|████████▏ | 138559/170420 [01:16<00:12, 2643.32 examples/s]Tokenizing train:  81%|████████▏ | 138836/170420 [01:17<00:11, 2675.71 examples/s]Tokenizing train:  82%|████████▏ | 139195/170420 [01:17<00:12, 2570.32 examples/s]Tokenizing train:  82%|████████▏ | 139474/170420 [01:17<00:11, 2623.43 examples/s]Tokenizing train:  82%|████████▏ | 139753/170420 [01:17<00:11, 2665.43 examples/s]Tokenizing train:  82%|████████▏ | 140139/170420 [01:17<00:11, 2591.06 examples/s]Tokenizing train:  82%|████████▏ | 140415/170420 [01:17<00:11, 2630.42 examples/s]Tokenizing train:  83%|████████▎ | 140693/170420 [01:17<00:11, 2668.63 examples/s]Tokenizing train:  83%|████████▎ | 140974/170420 [01:17<00:10, 2705.30 examples/s]Tokenizing train:  83%|████████▎ | 141342/170420 [01:17<00:11, 2609.15 examples/s]Tokenizing train:  83%|████████▎ | 141622/170420 [01:18<00:10, 2657.09 examples/s]Tokenizing train:  83%|████████▎ | 141899/170420 [01:18<00:10, 2685.42 examples/s]Tokenizing train:  83%|████████▎ | 142184/170420 [01:18<00:13, 2017.25 examples/s]Tokenizing train:  84%|████████▎ | 142458/170420 [01:18<00:12, 2180.78 examples/s]Tokenizing train:  84%|████████▍ | 142734/170420 [01:18<00:11, 2319.47 examples/s]Tokenizing train:  84%|████████▍ | 143000/170420 [01:18<00:11, 2310.12 examples/s]Tokenizing train:  84%|████████▍ | 143276/170420 [01:18<00:11, 2425.08 examples/s]Tokenizing train:  84%|████████▍ | 143556/170420 [01:18<00:10, 2525.50 examples/s]Tokenizing train:  84%|████████▍ | 143835/170420 [01:19<00:10, 2596.56 examples/s]Tokenizing train:  85%|████████▍ | 144200/170420 [01:19<00:10, 2531.41 examples/s]Tokenizing train:  85%|████████▍ | 144481/170420 [01:19<00:09, 2602.05 examples/s]Tokenizing train:  85%|████████▍ | 144759/170420 [01:19<00:09, 2648.80 examples/s]Tokenizing train:  85%|████████▌ | 145139/170420 [01:19<00:09, 2572.85 examples/s]Tokenizing train:  85%|████████▌ | 145416/170420 [01:19<00:09, 2621.77 examples/s]Tokenizing train:  85%|████████▌ | 145690/170420 [01:19<00:09, 2651.79 examples/s]Tokenizing train:  86%|████████▌ | 145967/170420 [01:19<00:09, 2683.52 examples/s]Tokenizing train:  86%|████████▌ | 146333/170420 [01:19<00:09, 2589.75 examples/s]Tokenizing train:  86%|████████▌ | 146611/170420 [01:20<00:09, 2636.25 examples/s]Tokenizing train:  86%|████████▌ | 146891/170420 [01:20<00:08, 2678.28 examples/s]Tokenizing train:  86%|████████▋ | 147277/170420 [01:20<00:08, 2587.97 examples/s]Tokenizing train:  87%|████████▋ | 147555/170420 [01:20<00:08, 2635.27 examples/s]Tokenizing train:  87%|████████▋ | 147835/170420 [01:20<00:08, 2676.05 examples/s]Tokenizing train:  87%|████████▋ | 148201/170420 [01:20<00:08, 2586.19 examples/s]Tokenizing train:  87%|████████▋ | 148481/170420 [01:20<00:08, 2637.93 examples/s]Tokenizing train:  87%|████████▋ | 148759/170420 [01:20<00:08, 2672.48 examples/s]Tokenizing train:  88%|████████▊ | 149138/170420 [01:21<00:08, 2578.61 examples/s]Tokenizing train:  88%|████████▊ | 149416/170420 [01:21<00:07, 2627.85 examples/s]Tokenizing train:  88%|████████▊ | 149694/170420 [01:21<00:07, 2666.69 examples/s]Tokenizing train:  88%|████████▊ | 149973/170420 [01:21<00:07, 2698.80 examples/s]Tokenizing train:  88%|████████▊ | 150338/170420 [01:21<00:07, 2597.48 examples/s]Tokenizing train:  88%|████████▊ | 150615/170420 [01:21<00:07, 2640.10 examples/s]Tokenizing train:  89%|████████▊ | 150894/170420 [01:21<00:07, 2678.24 examples/s]Tokenizing train:  89%|████████▉ | 151280/170420 [01:21<00:07, 2593.05 examples/s]Tokenizing train:  89%|████████▉ | 151559/170420 [01:21<00:07, 2640.45 examples/s]Tokenizing train:  89%|████████▉ | 151839/170420 [01:22<00:06, 2679.81 examples/s]Tokenizing train:  89%|████████▉ | 152204/170420 [01:22<00:07, 2587.16 examples/s]Tokenizing train:  89%|████████▉ | 152482/170420 [01:22<00:06, 2634.27 examples/s]Tokenizing train:  90%|████████▉ | 152758/170420 [01:22<00:06, 2665.96 examples/s]Tokenizing train:  90%|████████▉ | 153138/170420 [01:22<00:06, 2578.66 examples/s]Tokenizing train:  90%|█████████ | 153415/170420 [01:22<00:06, 2624.49 examples/s]Tokenizing train:  90%|█████████ | 153691/170420 [01:22<00:06, 2656.27 examples/s]Tokenizing train:  90%|█████████ | 153966/170420 [01:22<00:06, 2679.81 examples/s]Tokenizing train:  91%|█████████ | 154328/170420 [01:23<00:06, 2575.41 examples/s]Tokenizing train:  91%|█████████ | 154605/170420 [01:23<00:06, 2623.24 examples/s]Tokenizing train:  91%|█████████ | 154883/170420 [01:23<00:05, 2664.66 examples/s]Tokenizing train:  91%|█████████ | 155274/170420 [01:23<00:05, 2575.83 examples/s]Tokenizing train:  91%|█████████▏| 155551/170420 [01:23<00:05, 2621.92 examples/s]Tokenizing train:  91%|█████████▏| 155828/170420 [01:23<00:05, 2657.70 examples/s]Tokenizing train:  92%|█████████▏| 156185/170420 [01:23<00:05, 2552.57 examples/s]Tokenizing train:  92%|█████████▏| 156455/170420 [01:23<00:05, 2587.97 examples/s]Tokenizing train:  92%|█████████▏| 156725/170420 [01:23<00:05, 2616.82 examples/s]Tokenizing train:  92%|█████████▏| 156998/170420 [01:24<00:05, 2644.44 examples/s]Tokenizing train:  92%|█████████▏| 157356/170420 [01:24<00:05, 2545.56 examples/s]Tokenizing train:  92%|█████████▏| 157633/170420 [01:24<00:04, 2602.76 examples/s]Tokenizing train:  93%|█████████▎| 157909/170420 [01:24<00:04, 2644.18 examples/s]Tokenizing train:  93%|█████████▎| 158277/170420 [01:24<00:04, 2560.01 examples/s]Tokenizing train:  93%|█████████▎| 158554/170420 [01:24<00:04, 2611.81 examples/s]Tokenizing train:  93%|█████████▎| 158834/170420 [01:24<00:04, 2659.82 examples/s]Tokenizing train:  93%|█████████▎| 159197/170420 [01:24<00:04, 2568.27 examples/s]Tokenizing train:  94%|█████████▎| 159476/170420 [01:24<00:04, 2622.68 examples/s]Tokenizing train:  94%|█████████▎| 159753/170420 [01:25<00:04, 2659.70 examples/s]Tokenizing train:  94%|█████████▍| 160138/170420 [01:25<00:03, 2578.07 examples/s]Tokenizing train:  94%|█████████▍| 160415/170420 [01:25<00:03, 2624.53 examples/s]Tokenizing train:  94%|█████████▍| 160693/170420 [01:25<00:03, 2662.60 examples/s]Tokenizing train:  94%|█████████▍| 160970/170420 [01:25<00:03, 2690.07 examples/s]Tokenizing train:  95%|█████████▍| 161333/170420 [01:25<00:03, 2587.86 examples/s]Tokenizing train:  95%|█████████▍| 161612/170420 [01:25<00:03, 2638.12 examples/s]Tokenizing train:  95%|█████████▍| 161890/170420 [01:25<00:03, 2673.79 examples/s]Tokenizing train:  95%|█████████▌| 162235/170420 [01:26<00:03, 2482.26 examples/s]Tokenizing train:  95%|█████████▌| 162565/170420 [01:26<00:03, 2383.62 examples/s]Tokenizing train:  96%|█████████▌| 162893/170420 [01:26<00:03, 2317.51 examples/s]Tokenizing train:  96%|█████████▌| 163215/170420 [01:26<00:03, 2150.67 examples/s]Tokenizing train:  96%|█████████▌| 163440/170420 [01:26<00:03, 2171.55 examples/s]Tokenizing train:  96%|█████████▌| 163667/170420 [01:26<00:03, 2193.33 examples/s]Tokenizing train:  96%|█████████▌| 163901/170420 [01:26<00:02, 2228.77 examples/s]Tokenizing train:  96%|█████████▋| 164222/170420 [01:26<00:02, 2116.74 examples/s]Tokenizing train:  96%|█████████▋| 164452/170420 [01:27<00:02, 2160.08 examples/s]Tokenizing train:  97%|█████████▋| 164681/170420 [01:27<00:02, 2191.04 examples/s]Tokenizing train:  97%|█████████▋| 164911/170420 [01:27<00:02, 2216.66 examples/s]Tokenizing train:  97%|█████████▋| 165234/170420 [01:27<00:02, 2123.81 examples/s]Tokenizing train:  97%|█████████▋| 165462/170420 [01:27<00:02, 2162.36 examples/s]Tokenizing train:  97%|█████████▋| 165720/170420 [01:27<00:02, 2270.65 examples/s]Tokenizing train:  97%|█████████▋| 165979/170420 [01:27<00:01, 2358.02 examples/s]Tokenizing train:  98%|█████████▊| 166305/170420 [01:27<00:01, 2286.00 examples/s]Tokenizing train:  98%|█████████▊| 166561/170420 [01:28<00:01, 2355.77 examples/s]Tokenizing train:  98%|█████████▊| 166820/170420 [01:28<00:01, 2414.88 examples/s]Tokenizing train:  98%|█████████▊| 167159/170420 [01:28<00:01, 2354.84 examples/s]Tokenizing train:  98%|█████████▊| 167411/170420 [01:28<00:01, 2395.34 examples/s]Tokenizing train:  98%|█████████▊| 167665/170420 [01:28<00:01, 2432.26 examples/s]Tokenizing train:  99%|█████████▊| 167920/170420 [01:28<00:01, 2463.49 examples/s]Tokenizing train:  99%|█████████▊| 168256/170420 [01:28<00:00, 2371.04 examples/s]Tokenizing train:  99%|█████████▉| 168519/170420 [01:28<00:00, 2434.59 examples/s]Tokenizing train:  99%|█████████▉| 168780/170420 [01:28<00:00, 2480.07 examples/s]Tokenizing train:  99%|█████████▉| 169131/170420 [01:29<00:00, 2400.19 examples/s]Tokenizing train:  99%|█████████▉| 169393/170420 [01:29<00:00, 2454.61 examples/s]Tokenizing train: 100%|█████████▉| 169661/170420 [01:29<00:00, 2511.83 examples/s]Tokenizing train: 100%|█████████▉| 169927/170420 [01:29<00:00, 2550.73 examples/s]Tokenizing train: 100%|█████████▉| 170263/170420 [01:29<00:00, 2144.37 examples/s]Tokenizing train: 100%|██████████| 170420/170420 [01:29<00:00, 1900.93 examples/s]
+2026-06-04 00:55:24,424 - INFO - Loading eval test set: boolq
+2026-06-04 00:55:24,457 - INFO -   boolq: 3270 examples
+2026-06-04 00:55:24,457 - INFO - Loading eval test set: piqa
+2026-06-04 00:55:24,495 - INFO -   piqa: 1838 examples
+2026-06-04 00:55:24,495 - INFO - Loading eval test set: social_i_qa
+2026-06-04 00:55:24,529 - INFO -   social_i_qa: 1954 examples
+2026-06-04 00:55:24,529 - INFO - Loading eval test set: hellaswag
+2026-06-04 00:55:24,608 - INFO -   hellaswag: 10042 examples
+2026-06-04 00:55:24,609 - INFO - Loading eval test set: winogrande
+2026-06-04 00:55:24,629 - INFO -   winogrande: 1267 examples
+2026-06-04 00:55:24,629 - INFO - Loading eval test set: ARC-Challenge
+2026-06-04 00:55:24,656 - INFO -   ARC-Challenge: 1172 examples
+2026-06-04 00:55:24,656 - INFO - Loading eval test set: ARC-Easy
+2026-06-04 00:55:24,689 - INFO -   ARC-Easy: 2376 examples
+2026-06-04 00:55:24,689 - INFO - Loading eval test set: openbookqa
+2026-06-04 00:55:24,735 - INFO -   openbookqa: 500 examples
+2026-06-04 00:55:25,028 - WARNING - Detected kernel version 4.18.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+2026-06-04 00:55:33,683 - INFO - Starting training...
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]
+{'loss': 1.7524, 'grad_norm': 10.142488479614258, 'learning_rate': 7.820646506777893e-06, 'epoch': 0.0046942847083675625}
+{'loss': 0.73, 'grad_norm': 2.52163028717041, 'learning_rate': 1.5641293013555786e-05, 'epoch': 0.009388569416735125}
+{'loss': 0.2019, 'grad_norm': 1.7135440111160278, 'learning_rate': 2.346193952033368e-05, 'epoch': 0.014082854125102687}
+{'loss': 0.1427, 'grad_norm': 2.5962135791778564, 'learning_rate': 3.128258602711157e-05, 'epoch': 0.01877713883347025}
+{'loss': 0.125, 'grad_norm': 2.8310275077819824, 'learning_rate': 3.9103232533889464e-05, 'epoch': 0.023471423541837812}
+{'loss': 0.1062, 'grad_norm': 1.3592506647109985, 'learning_rate': 4.692387904066736e-05, 'epoch': 0.028165708250205375}
+{'loss': 0.1115, 'grad_norm': 1.5660840272903442, 'learning_rate': 5.4744525547445253e-05, 'epoch': 0.03285999295857294}
+{'loss': 0.1119, 'grad_norm': 1.2828906774520874, 'learning_rate': 6.256517205422314e-05, 'epoch': 0.0375542776669405}
+{'loss': 0.1065, 'grad_norm': 2.150289535522461, 'learning_rate': 7.038581856100103e-05, 'epoch': 0.042248562375308066}
+{'loss': 0.0827, 'grad_norm': 0.9754979014396667, 'learning_rate': 7.820646506777893e-05, 'epoch': 0.046942847083675625}
+{'loss': 0.0877, 'grad_norm': 3.9159858226776123, 'learning_rate': 8.602711157455681e-05, 'epoch': 0.05163713179204319}
+{'loss': 0.0848, 'grad_norm': 1.3949241638183594, 'learning_rate': 9.384775808133472e-05, 'epoch': 0.05633141650041075}
+{'loss': 0.0817, 'grad_norm': 0.9063020944595337, 'learning_rate': 0.0001016684045881126, 'epoch': 0.061025701208778316}
+{'loss': 0.0904, 'grad_norm': 1.0641276836395264, 'learning_rate': 0.00010948905109489051, 'epoch': 0.06571998591714588}
+{'loss': 0.0821, 'grad_norm': 1.611933946609497, 'learning_rate': 0.0001173096976016684, 'epoch': 0.07041427062551343}
+{'loss': 0.0744, 'grad_norm': 2.4885857105255127, 'learning_rate': 0.0001251303441084463, 'epoch': 0.075108555333881}
+{'loss': 0.0762, 'grad_norm': 0.5505306720733643, 'learning_rate': 0.0001329509906152242, 'epoch': 0.07980284004224857}
+{'loss': 0.0735, 'grad_norm': 1.54460608959198, 'learning_rate': 0.00014077163712200206, 'epoch': 0.08449712475061613}
+{'loss': 0.0661, 'grad_norm': 2.949730157852173, 'learning_rate': 0.00014859228362877996, 'epoch': 0.08919140945898368}
+{'loss': 0.0702, 'grad_norm': 0.9588251113891602, 'learning_rate': 0.00015641293013555786, 'epoch': 0.09388569416735125}
+{'loss': 0.0733, 'grad_norm': 1.0571863651275635, 'learning_rate': 0.00016423357664233575, 'epoch': 0.09857997887571882}
+{'loss': 0.0665, 'grad_norm': 2.804454803466797, 'learning_rate': 0.00017205422314911362, 'epoch': 0.10327426358408638}
+{'loss': 0.0666, 'grad_norm': 1.340070128440857, 'learning_rate': 0.00017987486965589155, 'epoch': 0.10796854829245393}
+{'loss': 0.0691, 'grad_norm': 1.9672284126281738, 'learning_rate': 0.00018769551616266945, 'epoch': 0.1126628330008215}
+{'loss': 0.0692, 'grad_norm': 2.52742075920105, 'learning_rate': 0.00019551616266944732, 'epoch': 0.11735711770918907}
+{'loss': 0.0667, 'grad_norm': 1.7492471933364868, 'learning_rate': 0.0002033368091762252, 'epoch': 0.12205140241755663}
+{'loss': 0.0653, 'grad_norm': 0.9357276558876038, 'learning_rate': 0.00021115745568300312, 'epoch': 0.12674568712592418}
+{'loss': 0.0753, 'grad_norm': 1.6481571197509766, 'learning_rate': 0.00021897810218978101, 'epoch': 0.13143997183429176}
+{'loss': 0.0719, 'grad_norm': 0.8619279265403748, 'learning_rate': 0.00022679874869655888, 'epoch': 0.13613425654265932}
+{'loss': 0.068, 'grad_norm': 1.3420988321304321, 'learning_rate': 0.0002346193952033368, 'epoch': 0.14082854125102687}
+{'loss': 0.078, 'grad_norm': 0.8867830634117126, 'learning_rate': 0.00024244004171011468, 'epoch': 0.14552282595939445}
+{'loss': 0.0668, 'grad_norm': 0.7360469102859497, 'learning_rate': 0.0002502606882168926, 'epoch': 0.150217110667762}
+{'loss': 0.0702, 'grad_norm': 0.8749871253967285, 'learning_rate': 0.00025808133472367045, 'epoch': 0.15491139537612955}
+{'loss': 0.0736, 'grad_norm': 2.347529888153076, 'learning_rate': 0.0002659019812304484, 'epoch': 0.15960568008449713}
+{'loss': 0.0733, 'grad_norm': 3.776810884475708, 'learning_rate': 0.00027372262773722625, 'epoch': 0.16429996479286468}
+{'loss': 0.0719, 'grad_norm': 1.2465667724609375, 'learning_rate': 0.0002815432742440041, 'epoch': 0.16899424950123226}
+{'loss': 0.0673, 'grad_norm': 0.9788042902946472, 'learning_rate': 0.00028936392075078204, 'epoch': 0.17368853420959982}
+{'loss': 0.0695, 'grad_norm': 0.7449170351028442, 'learning_rate': 0.0002971845672575599, 'epoch': 0.17838281891796737}
+{'loss': 0.0901, 'grad_norm': 2.6917026042938232, 'learning_rate': 0.0002996803728982853, 'epoch': 0.18307710362633495}
+{'loss': 0.0591, 'grad_norm': 1.7042545080184937, 'learning_rate': 0.00029918095555185614, 'epoch': 0.1877713883347025}
+{'loss': 0.0577, 'grad_norm': 0.7147058844566345, 'learning_rate': 0.00029868153820542697, 'epoch': 0.19246567304307005}
+{'loss': 0.075, 'grad_norm': 1.5760174989700317, 'learning_rate': 0.0002981821208589978, 'epoch': 0.19715995775143763}
+{'loss': 0.064, 'grad_norm': 1.975990653038025, 'learning_rate': 0.00029768270351256864, 'epoch': 0.20185424245980518}
+{'loss': 0.071, 'grad_norm': 1.1606531143188477, 'learning_rate': 0.00029718328616613947, 'epoch': 0.20654852716817276}
+{'loss': 0.0729, 'grad_norm': 1.0209015607833862, 'learning_rate': 0.0002966838688197103, 'epoch': 0.21124281187654032}
+{'loss': 0.0663, 'grad_norm': 0.9496142864227295, 'learning_rate': 0.00029618445147328113, 'epoch': 0.21593709658490787}
+{'loss': 0.0682, 'grad_norm': 0.6020040512084961, 'learning_rate': 0.000295685034126852, 'epoch': 0.22063138129327545}
+{'loss': 0.0691, 'grad_norm': 0.5507792234420776, 'learning_rate': 0.0002951856167804228, 'epoch': 0.225325666001643}
+{'loss': 0.0696, 'grad_norm': 0.8301103711128235, 'learning_rate': 0.00029468619943399363, 'epoch': 0.23001995071001055}
+{'loss': 0.0608, 'grad_norm': 1.4779865741729736, 'learning_rate': 0.0002941867820875645, 'epoch': 0.23471423541837813}
+{'loss': 0.0731, 'grad_norm': 0.4510969817638397, 'learning_rate': 0.0002936873647411353, 'epoch': 0.23940852012674568}
+{'loss': 0.0634, 'grad_norm': 1.5502185821533203, 'learning_rate': 0.0002931879473947062, 'epoch': 0.24410280483511326}
+{'loss': 0.0773, 'grad_norm': 0.4527286887168884, 'learning_rate': 0.00029268853004827696, 'epoch': 0.24879708954348081}
+{'loss': 0.0614, 'grad_norm': 0.6960344910621643, 'learning_rate': 0.0002921891127018478, 'epoch': 0.25349137425184837}
+{'loss': 0.0595, 'grad_norm': 0.8918778896331787, 'learning_rate': 0.0002916896953554187, 'epoch': 0.25818565896021595}
+{'loss': 0.0642, 'grad_norm': 1.2665441036224365, 'learning_rate': 0.00029119027800898945, 'epoch': 0.2628799436685835}
+{'loss': 0.068, 'grad_norm': 1.1835801601409912, 'learning_rate': 0.00029069086066256034, 'epoch': 0.26757422837695105}
+{'loss': 0.0539, 'grad_norm': 1.0791682004928589, 'learning_rate': 0.0002901914433161312, 'epoch': 0.27226851308531863}
+{'loss': 0.0641, 'grad_norm': 0.637723445892334, 'learning_rate': 0.000289692025969702, 'epoch': 0.2769627977936862}
+{'loss': 0.0645, 'grad_norm': 0.6113263368606567, 'learning_rate': 0.00028919260862327284, 'epoch': 0.28165708250205373}
+{'loss': 0.065, 'grad_norm': 0.3050374388694763, 'learning_rate': 0.00028869319127684367, 'epoch': 0.2863513672104213}
+{'loss': 0.0579, 'grad_norm': 0.3929674029350281, 'learning_rate': 0.0002881937739304145, 'epoch': 0.2910456519187889}
+{'loss': 0.0611, 'grad_norm': 0.834997832775116, 'learning_rate': 0.00028769435658398533, 'epoch': 0.2957399366271564}
+{'loss': 0.0605, 'grad_norm': 1.9184362888336182, 'learning_rate': 0.00028719493923755617, 'epoch': 0.300434221335524}
+{'loss': 0.0582, 'grad_norm': 0.5295411944389343, 'learning_rate': 0.000286695521891127, 'epoch': 0.3051285060438916}
+{'loss': 0.0597, 'grad_norm': 0.5408849120140076, 'learning_rate': 0.00028619610454469783, 'epoch': 0.3098227907522591}
+{'loss': 0.0616, 'grad_norm': 0.9703596234321594, 'learning_rate': 0.00028569668719826866, 'epoch': 0.3145170754606267}
+{'loss': 0.0589, 'grad_norm': 0.8575950264930725, 'learning_rate': 0.0002851972698518395, 'epoch': 0.31921136016899426}
+{'loss': 0.0649, 'grad_norm': 0.5494822263717651, 'learning_rate': 0.00028469785250541033, 'epoch': 0.3239056448773618}
+{'loss': 0.0542, 'grad_norm': 0.6268231868743896, 'learning_rate': 0.00028419843515898116, 'epoch': 0.32859992958572937}
+{'loss': 0.0581, 'grad_norm': 1.0808367729187012, 'learning_rate': 0.000283699017812552, 'epoch': 0.33329421429409695}
+{'loss': 0.0537, 'grad_norm': 1.033313512802124, 'learning_rate': 0.0002831996004661228, 'epoch': 0.3379884990024645}
+{'loss': 0.0604, 'grad_norm': 0.9618775844573975, 'learning_rate': 0.00028270018311969366, 'epoch': 0.34268278371083205}
+{'loss': 0.0547, 'grad_norm': 0.30879056453704834, 'learning_rate': 0.0002822007657732645, 'epoch': 0.34737706841919963}
+{'loss': 0.06, 'grad_norm': 0.31311699748039246, 'learning_rate': 0.0002817013484268354, 'epoch': 0.3520713531275672}
+{'loss': 0.0583, 'grad_norm': 0.39231857657432556, 'learning_rate': 0.00028120193108040615, 'epoch': 0.35676563783593473}
+{'loss': 0.0615, 'grad_norm': 0.7019507884979248, 'learning_rate': 0.000280702513733977, 'epoch': 0.3614599225443023}
+{'loss': 0.0514, 'grad_norm': 0.9836663603782654, 'learning_rate': 0.0002802030963875478, 'epoch': 0.3661542072526699}
+{'loss': 0.0569, 'grad_norm': 0.20170550048351288, 'learning_rate': 0.00027970367904111865, 'epoch': 0.3708484919610374}
+{'loss': 0.063, 'grad_norm': 0.6337273120880127, 'learning_rate': 0.00027920426169468954, 'epoch': 0.375542776669405}
+{'loss': 0.0565, 'grad_norm': 1.011752963066101, 'learning_rate': 0.0002787048443482603, 'epoch': 0.3802370613777726}
+{'loss': 0.0527, 'grad_norm': 0.405730277299881, 'learning_rate': 0.00027820542700183115, 'epoch': 0.3849313460861401}
+{'loss': 0.0544, 'grad_norm': 0.9421191215515137, 'learning_rate': 0.00027770600965540203, 'epoch': 0.3896256307945077}
+{'loss': 0.0616, 'grad_norm': 0.8408477902412415, 'learning_rate': 0.0002772065923089728, 'epoch': 0.39431991550287526}
+{'loss': 0.0533, 'grad_norm': 0.6585589051246643, 'learning_rate': 0.0002767071749625437, 'epoch': 0.3990142002112428}
+{'loss': 0.0574, 'grad_norm': 0.36972567439079285, 'learning_rate': 0.00027620775761611453, 'epoch': 0.40370848491961037}
+{'loss': 0.0586, 'grad_norm': 0.42441800236701965, 'learning_rate': 0.0002757083402696853, 'epoch': 0.40840276962797795}
+{'loss': 0.0666, 'grad_norm': 0.4385563135147095, 'learning_rate': 0.0002752089229232562, 'epoch': 0.4130970543363455}
+{'loss': 0.0556, 'grad_norm': 0.8640939593315125, 'learning_rate': 0.00027470950557682703, 'epoch': 0.41779133904471305}
+{'loss': 0.0565, 'grad_norm': 0.4722099006175995, 'learning_rate': 0.00027421008823039786, 'epoch': 0.42248562375308063}
+{'loss': 0.0551, 'grad_norm': 1.0356851816177368, 'learning_rate': 0.0002737106708839687, 'epoch': 0.4271799084614482}
+{'loss': 0.05, 'grad_norm': 1.6015383005142212, 'learning_rate': 0.0002732112535375395, 'epoch': 0.43187419316981573}
+{'loss': 0.0537, 'grad_norm': 0.18620078265666962, 'learning_rate': 0.00027271183619111036, 'epoch': 0.4365684778781833}
+{'loss': 0.0553, 'grad_norm': 1.0561435222625732, 'learning_rate': 0.0002722124188446812, 'epoch': 0.4412627625865509}
+{'loss': 0.0581, 'grad_norm': 0.474087119102478, 'learning_rate': 0.000271713001498252, 'epoch': 0.4459570472949184}
+{'loss': 0.0511, 'grad_norm': 1.7163593769073486, 'learning_rate': 0.00027121358415182285, 'epoch': 0.450651332003286}
+{'loss': 0.0525, 'grad_norm': 0.521733820438385, 'learning_rate': 0.0002707141668053937, 'epoch': 0.4553456167116536}
+{'loss': 0.0497, 'grad_norm': 0.3971010744571686, 'learning_rate': 0.0002702147494589645, 'epoch': 0.4600399014200211}
+{'loss': 0.0548, 'grad_norm': 0.6288956999778748, 'learning_rate': 0.00026971533211253535, 'epoch': 0.4647341861283887}
+{'loss': 0.0578, 'grad_norm': 0.5654605627059937, 'learning_rate': 0.0002692159147661062, 'epoch': 0.46942847083675626}
+{'loss': 0.0545, 'grad_norm': 0.903980553150177, 'learning_rate': 0.000268716497419677, 'epoch': 0.4741227555451238}
+{'loss': 0.0537, 'grad_norm': 1.185559630393982, 'learning_rate': 0.00026821708007324785, 'epoch': 0.47881704025349137}
+{'loss': 0.0499, 'grad_norm': 0.7582384943962097, 'learning_rate': 0.0002677176627268187, 'epoch': 0.48351132496185895}
+{'loss': 0.0499, 'grad_norm': 0.48050034046173096, 'learning_rate': 0.0002672182453803895, 'epoch': 0.4882056096702265}
+{'loss': 0.0576, 'grad_norm': 0.5931448340415955, 'learning_rate': 0.00026671882803396034, 'epoch': 0.49289989437859405}
+{'loss': 0.0494, 'grad_norm': 0.3125894367694855, 'learning_rate': 0.0002662194106875312, 'epoch': 0.49759417908696163}
+{'loss': 0.047, 'grad_norm': 0.5897536873817444, 'learning_rate': 0.000265719993341102, 'epoch': 0.5022884637953292}
+{'loss': 0.054, 'grad_norm': 0.8420339226722717, 'learning_rate': 0.00026522057599467284, 'epoch': 0.5069827485036967}
+{'loss': 0.0598, 'grad_norm': 0.4904484748840332, 'learning_rate': 0.0002647211586482437, 'epoch': 0.5116770332120643}
+{'loss': 0.0597, 'grad_norm': 0.7813668847084045, 'learning_rate': 0.0002642217413018145, 'epoch': 0.5163713179204319}
+{'loss': 0.0513, 'grad_norm': 1.2603331804275513, 'learning_rate': 0.0002637223239553854, 'epoch': 0.5210656026287994}
+{'loss': 0.0547, 'grad_norm': 0.7099769115447998, 'learning_rate': 0.00026322290660895617, 'epoch': 0.525759887337167}
+{'loss': 0.0537, 'grad_norm': 1.5006494522094727, 'learning_rate': 0.00026272348926252706, 'epoch': 0.5304541720455346}
+{'loss': 0.0544, 'grad_norm': 0.4132724404335022, 'learning_rate': 0.0002622240719160979, 'epoch': 0.5351484567539021}
+{'loss': 0.0488, 'grad_norm': 0.8385802507400513, 'learning_rate': 0.00026172465456966867, 'epoch': 0.5398427414622697}
+{'loss': 0.0566, 'grad_norm': 1.3315961360931396, 'learning_rate': 0.00026122523722323955, 'epoch': 0.5445370261706373}
+{'loss': 0.0466, 'grad_norm': 0.2729010581970215, 'learning_rate': 0.00026072581987681033, 'epoch': 0.5492313108790048}
+{'loss': 0.0504, 'grad_norm': 0.35263189673423767, 'learning_rate': 0.0002602264025303812, 'epoch': 0.5539255955873724}
+{'loss': 0.0505, 'grad_norm': 0.1812465935945511, 'learning_rate': 0.00025972698518395205, 'epoch': 0.55861988029574}
+{'loss': 0.0467, 'grad_norm': 1.2681784629821777, 'learning_rate': 0.00025922756783752283, 'epoch': 0.5633141650041075}
+{'loss': 0.0502, 'grad_norm': 0.24416306614875793, 'learning_rate': 0.0002587281504910937, 'epoch': 0.5680084497124751}
+{'loss': 0.0534, 'grad_norm': 0.534768283367157, 'learning_rate': 0.00025822873314466455, 'epoch': 0.5727027344208426}
+{'loss': 0.0494, 'grad_norm': 0.4517534673213959, 'learning_rate': 0.0002577293157982354, 'epoch': 0.5773970191292102}
+{'loss': 0.0536, 'grad_norm': 0.7306475043296814, 'learning_rate': 0.0002572298984518062, 'epoch': 0.5820913038375778}
+{'loss': 0.0517, 'grad_norm': 0.41326606273651123, 'learning_rate': 0.00025673048110537704, 'epoch': 0.5867855885459453}
+{'loss': 0.046, 'grad_norm': 0.6859756112098694, 'learning_rate': 0.0002562310637589479, 'epoch': 0.5914798732543128}
+{'loss': 0.0434, 'grad_norm': 1.3109198808670044, 'learning_rate': 0.0002557316464125187, 'epoch': 0.5961741579626805}
+{'loss': 0.0563, 'grad_norm': 0.31743913888931274, 'learning_rate': 0.00025523222906608954, 'epoch': 0.600868442671048}
+{'loss': 0.0544, 'grad_norm': 0.5868062973022461, 'learning_rate': 0.0002547328117196604, 'epoch': 0.6055627273794155}
+{'loss': 0.0481, 'grad_norm': 0.6695213317871094, 'learning_rate': 0.0002542333943732312, 'epoch': 0.6102570120877832}
+{'loss': 0.0519, 'grad_norm': 0.6372811198234558, 'learning_rate': 0.00025373397702680204, 'epoch': 0.6149512967961507}
+{'loss': 0.0465, 'grad_norm': 0.45284613966941833, 'learning_rate': 0.00025323455968037287, 'epoch': 0.6196455815045182}
+{'loss': 0.0529, 'grad_norm': 0.171807661652565, 'learning_rate': 0.0002527351423339437, 'epoch': 0.6243398662128858}
+{'loss': 0.0488, 'grad_norm': 0.7744330167770386, 'learning_rate': 0.00025223572498751453, 'epoch': 0.6290341509212534}
+{'loss': 0.0539, 'grad_norm': 0.6713024377822876, 'learning_rate': 0.00025173630764108537, 'epoch': 0.6337284356296209}
+{'loss': 0.0431, 'grad_norm': 0.6023234724998474, 'learning_rate': 0.0002512368902946562, 'epoch': 0.6384227203379885}
+{'loss': 0.0508, 'grad_norm': 0.6678532361984253, 'learning_rate': 0.00025073747294822703, 'epoch': 0.643117005046356}
+{'loss': 0.0473, 'grad_norm': 0.14761807024478912, 'learning_rate': 0.00025023805560179786, 'epoch': 0.6478112897547236}
+{'loss': 0.0528, 'grad_norm': 0.4563848078250885, 'learning_rate': 0.00024973863825536875, 'epoch': 0.6525055744630912}
+{'loss': 0.0493, 'grad_norm': 0.8538403511047363, 'learning_rate': 0.00024923922090893953, 'epoch': 0.6571998591714587}
+{'loss': 0.0503, 'grad_norm': 0.7673928141593933, 'learning_rate': 0.00024873980356251036, 'epoch': 0.6618941438798263}
+{'loss': 0.0444, 'grad_norm': 0.5841630101203918, 'learning_rate': 0.00024824038621608125, 'epoch': 0.6665884285881939}
+{'loss': 0.0522, 'grad_norm': 0.8808262348175049, 'learning_rate': 0.000247740968869652, 'epoch': 0.6712827132965614}
+{'loss': 0.0539, 'grad_norm': 0.5222675800323486, 'learning_rate': 0.0002472415515232229, 'epoch': 0.675976998004929}
+{'loss': 0.0609, 'grad_norm': 0.33113667368888855, 'learning_rate': 0.0002467421341767937, 'epoch': 0.6806712827132966}
+{'loss': 0.0507, 'grad_norm': 0.45478734374046326, 'learning_rate': 0.0002462427168303646, 'epoch': 0.6853655674216641}
+{'loss': 0.0476, 'grad_norm': 0.1416165977716446, 'learning_rate': 0.0002457432994839354, 'epoch': 0.6900598521300317}
+{'loss': 0.0419, 'grad_norm': 0.8130614757537842, 'learning_rate': 0.0002452438821375062, 'epoch': 0.6947541368383993}
+{'loss': 0.0496, 'grad_norm': 0.5229700803756714, 'learning_rate': 0.00024474446479107707, 'epoch': 0.6994484215467668}
+{'loss': 0.0443, 'grad_norm': 0.7642213702201843, 'learning_rate': 0.0002442450474446479, 'epoch': 0.7041427062551344}
+{'loss': 0.0449, 'grad_norm': 1.3001407384872437, 'learning_rate': 0.0002437456300982187, 'epoch': 0.708836990963502}
+{'loss': 0.0459, 'grad_norm': 0.18365739285945892, 'learning_rate': 0.00024324621275178957, 'epoch': 0.7135312756718695}
+{'loss': 0.0493, 'grad_norm': 0.592641294002533, 'learning_rate': 0.0002427467954053604, 'epoch': 0.7182255603802371}
+{'loss': 0.0529, 'grad_norm': 1.70121431350708, 'learning_rate': 0.0002422473780589312, 'epoch': 0.7229198450886046}
+{'loss': 0.0478, 'grad_norm': 1.028825044631958, 'learning_rate': 0.00024174796071250207, 'epoch': 0.7276141297969722}
+{'loss': 0.0504, 'grad_norm': 0.30356544256210327, 'learning_rate': 0.00024124854336607287, 'epoch': 0.7323084145053398}
+{'loss': 0.0507, 'grad_norm': 0.4927631914615631, 'learning_rate': 0.00024074912601964373, 'epoch': 0.7370026992137073}
+{'loss': 0.0483, 'grad_norm': 0.8041206002235413, 'learning_rate': 0.00024024970867321456, 'epoch': 0.7416969839220748}
+{'loss': 0.0496, 'grad_norm': 0.3104490637779236, 'learning_rate': 0.0002397502913267854, 'epoch': 0.7463912686304425}
+{'loss': 0.0419, 'grad_norm': 1.5707184076309204, 'learning_rate': 0.00023925087398035623, 'epoch': 0.75108555333881}
+{'loss': 0.0521, 'grad_norm': 0.656816840171814, 'learning_rate': 0.0002387514566339271, 'epoch': 0.7557798380471775}
+{'loss': 0.0505, 'grad_norm': 0.686611533164978, 'learning_rate': 0.0002382520392874979, 'epoch': 0.7604741227555452}
+{'loss': 0.0533, 'grad_norm': 1.0118043422698975, 'learning_rate': 0.00023775262194106872, 'epoch': 0.7651684074639127}
+{'loss': 0.0454, 'grad_norm': 0.44776037335395813, 'learning_rate': 0.00023725320459463958, 'epoch': 0.7698626921722802}
+{'loss': 0.047, 'grad_norm': 0.8212611079216003, 'learning_rate': 0.0002367537872482104, 'epoch': 0.7745569768806478}
+{'loss': 0.0509, 'grad_norm': 0.19770517945289612, 'learning_rate': 0.00023625436990178125, 'epoch': 0.7792512615890154}
+{'loss': 0.0451, 'grad_norm': 0.3489346206188202, 'learning_rate': 0.00023575495255535208, 'epoch': 0.7839455462973829}
+{'loss': 0.0485, 'grad_norm': 0.5223582983016968, 'learning_rate': 0.00023525553520892289, 'epoch': 0.7886398310057505}
+{'loss': 0.0436, 'grad_norm': 0.488273561000824, 'learning_rate': 0.00023475611786249374, 'epoch': 0.793334115714118}
+{'loss': 0.0477, 'grad_norm': 0.2081587165594101, 'learning_rate': 0.00023425670051606455, 'epoch': 0.7980284004224856}
+{'loss': 0.0463, 'grad_norm': 0.5770282745361328, 'learning_rate': 0.0002337572831696354, 'epoch': 0.8027226851308532}
+{'loss': 0.0465, 'grad_norm': 1.1575007438659668, 'learning_rate': 0.00023325786582320624, 'epoch': 0.8074169698392207}
+{'loss': 0.047, 'grad_norm': 0.6692534685134888, 'learning_rate': 0.00023275844847677705, 'epoch': 0.8121112545475883}
+{'loss': 0.0468, 'grad_norm': 0.6215037703514099, 'learning_rate': 0.0002322590311303479, 'epoch': 0.8168055392559559}
+{'loss': 0.0458, 'grad_norm': 0.1340579390525818, 'learning_rate': 0.00023175961378391874, 'epoch': 0.8214998239643234}
+{'loss': 0.0454, 'grad_norm': 0.58039790391922, 'learning_rate': 0.00023126019643748957, 'epoch': 0.826194108672691}
+{'loss': 0.0398, 'grad_norm': 1.9149898290634155, 'learning_rate': 0.0002307607790910604, 'epoch': 0.8308883933810586}
+{'loss': 0.0425, 'grad_norm': 0.357220321893692, 'learning_rate': 0.00023026136174463126, 'epoch': 0.8355826780894261}
+{'loss': 0.0478, 'grad_norm': 0.7841007709503174, 'learning_rate': 0.00022976194439820207, 'epoch': 0.8402769627977937}
+{'loss': 0.0511, 'grad_norm': 0.9355363249778748, 'learning_rate': 0.00022926252705177293, 'epoch': 0.8449712475061613}
+{'loss': 0.0402, 'grad_norm': 0.5268020033836365, 'learning_rate': 0.00022876310970534376, 'epoch': 0.8496655322145288}
+{'loss': 0.0418, 'grad_norm': 0.4962913393974304, 'learning_rate': 0.00022826369235891456, 'epoch': 0.8543598169228964}
+{'loss': 0.0449, 'grad_norm': 0.9252464771270752, 'learning_rate': 0.00022776427501248542, 'epoch': 0.8590541016312639}
+{'loss': 0.0398, 'grad_norm': 0.2939102053642273, 'learning_rate': 0.00022726485766605623, 'epoch': 0.8637483863396315}
+{'loss': 0.0503, 'grad_norm': 0.8334226608276367, 'learning_rate': 0.0002267654403196271, 'epoch': 0.8684426710479991}
+{'loss': 0.041, 'grad_norm': 0.27415207028388977, 'learning_rate': 0.00022626602297319792, 'epoch': 0.8731369557563666}
+{'loss': 0.0442, 'grad_norm': 0.24375297129154205, 'learning_rate': 0.00022576660562676873, 'epoch': 0.8778312404647342}
+{'loss': 0.0433, 'grad_norm': 0.7411666512489319, 'learning_rate': 0.00022526718828033959, 'epoch': 0.8825255251731018}
+{'loss': 0.0445, 'grad_norm': 0.6842117309570312, 'learning_rate': 0.00022476777093391042, 'epoch': 0.8872198098814693}
+{'loss': 0.0386, 'grad_norm': 0.22068822383880615, 'learning_rate': 0.00022426835358748125, 'epoch': 0.8919140945898368}
+{'loss': 0.0488, 'grad_norm': 0.35245874524116516, 'learning_rate': 0.00022376893624105208, 'epoch': 0.8966083792982045}
+{'loss': 0.0459, 'grad_norm': 0.3198389410972595, 'learning_rate': 0.00022326951889462294, 'epoch': 0.901302664006572}
+{'loss': 0.0469, 'grad_norm': 0.9354832768440247, 'learning_rate': 0.00022277010154819375, 'epoch': 0.9059969487149395}
+{'loss': 0.044, 'grad_norm': 0.21577897667884827, 'learning_rate': 0.0002222706842017646, 'epoch': 0.9106912334233072}
+{'loss': 0.0506, 'grad_norm': 0.5213751792907715, 'learning_rate': 0.00022177126685533544, 'epoch': 0.9153855181316747}
+{'loss': 0.0427, 'grad_norm': 0.2329205423593521, 'learning_rate': 0.00022127184950890624, 'epoch': 0.9200798028400422}
+{'loss': 0.0459, 'grad_norm': 0.48942720890045166, 'learning_rate': 0.0002207724321624771, 'epoch': 0.9247740875484098}
+{'loss': 0.0444, 'grad_norm': 1.0330755710601807, 'learning_rate': 0.0002202730148160479, 'epoch': 0.9294683722567774}
+{'loss': 0.0465, 'grad_norm': 0.3797701895236969, 'learning_rate': 0.00021977359746961877, 'epoch': 0.9341626569651449}
+{'loss': 0.0445, 'grad_norm': 0.23079441487789154, 'learning_rate': 0.0002192741801231896, 'epoch': 0.9388569416735125}
+{'loss': 0.0407, 'grad_norm': 1.3531280755996704, 'learning_rate': 0.0002187747627767604, 'epoch': 0.94355122638188}
+{'loss': 0.0426, 'grad_norm': 0.96773362159729, 'learning_rate': 0.00021827534543033126, 'epoch': 0.9482455110902476}
+{'loss': 0.0448, 'grad_norm': 0.9137349128723145, 'learning_rate': 0.0002177759280839021, 'epoch': 0.9529397957986152}
+{'loss': 0.0425, 'grad_norm': 0.9619951248168945, 'learning_rate': 0.00021727651073747293, 'epoch': 0.9576340805069827}
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:567: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:572: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.75` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:589: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `40` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+  warnings.warn(
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:567: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:572: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.75` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/kdewage/anaconda3/envs/lora/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:589: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `40` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+{'loss': 0.0391, 'grad_norm': 0.0735146552324295, 'learning_rate': 0.00021677709339104376, 'epoch': 0.9623283652153503}
+{'loss': 0.0431, 'grad_norm': 0.3130066990852356, 'learning_rate': 0.00021627767604461462, 'epoch': 0.9670226499237179}
+{'loss': 0.0391, 'grad_norm': 0.445479154586792, 'learning_rate': 0.00021577825869818543, 'epoch': 0.9717169346320854}
+{'loss': 0.0454, 'grad_norm': 0.43570923805236816, 'learning_rate': 0.00021527884135175626, 'epoch': 0.976411219340453}
+{'loss': 0.0445, 'grad_norm': 0.5424981117248535, 'learning_rate': 0.0002147794240053271, 'epoch': 0.9811055040488206}
+{'loss': 0.0429, 'grad_norm': 0.7405591011047363, 'learning_rate': 0.00021428000665889792, 'epoch': 0.9857997887571881}
+{'loss': 0.0514, 'grad_norm': 0.22201497852802277, 'learning_rate': 0.00021378058931246878, 'epoch': 0.9904940734655557}
+{'loss': 0.0407, 'grad_norm': 0.23982375860214233, 'learning_rate': 0.0002132811719660396, 'epoch': 0.9951883581739233}
+{'loss': 0.0437, 'grad_norm': 0.6781193017959595, 'learning_rate': 0.00021278175461961045, 'epoch': 0.9998826428822908}
+
+>>> Epoch 0: running per-task generative eval...
+                boolq: 2259/3270 = 0.6908
+                 piqa: 1583/1838 = 0.8613
+          social_i_qa: 1583/1954 = 0.8101
+            hellaswag: 9143/10042 = 0.9105
+           winogrande: 1084/1267 = 0.8556
+        ARC-Challenge: 895/1172 = 0.7637
+             ARC-Easy: 2148/2376 = 0.9040
+           openbookqa: 406/500 = 0.8120
+                  AVG: 0.8260
+     *** NEW BEST AVG = 0.8260 at epoch 0 ***
+Saved adaptation weights to ./output/llama3_cs170k_QKVO_r32_360_360_lr3e-4_d0.005_ep3_s25/best_checkpoint/adaptation_weights.pt
+{'loss': 0.0345, 'grad_norm': 0.17415547370910645, 'learning_rate': 0.00021228233727318128, 'epoch': 1.0045769275906584}
+{'loss': 0.0326, 'grad_norm': 0.8180185556411743, 'learning_rate': 0.00021178291992675208, 'epoch': 1.009271212299026}
+{'loss': 0.0377, 'grad_norm': 0.20113617181777954, 'learning_rate': 0.00021128350258032294, 'epoch': 1.0139654970073935}
+{'loss': 0.0315, 'grad_norm': 0.12647177278995514, 'learning_rate': 0.00021078408523389377, 'epoch': 1.018659781715761}
+{'loss': 0.0345, 'grad_norm': 0.2216797024011612, 'learning_rate': 0.0002102846678874646, 'epoch': 1.0233540664241285}
+{'loss': 0.0414, 'grad_norm': 0.8224072456359863, 'learning_rate': 0.00020978525054103544, 'epoch': 1.0280483511324963}
+{'loss': 0.0331, 'grad_norm': 0.7999695539474487, 'learning_rate': 0.0002092858331946063, 'epoch': 1.0327426358408638}
+{'loss': 0.0366, 'grad_norm': 0.4937343895435333, 'learning_rate': 0.0002087864158481771, 'epoch': 1.0374369205492313}
+{'loss': 0.0315, 'grad_norm': 0.5320534706115723, 'learning_rate': 0.00020828699850174794, 'epoch': 1.0421312052575988}
+{'loss': 0.0394, 'grad_norm': 0.3012165427207947, 'learning_rate': 0.00020778758115531877, 'epoch': 1.0468254899659664}
+{'loss': 0.0348, 'grad_norm': 0.6075713038444519, 'learning_rate': 0.0002072881638088896, 'epoch': 1.0515197746743339}
+{'loss': 0.0351, 'grad_norm': 0.32682982087135315, 'learning_rate': 0.00020678874646246046, 'epoch': 1.0562140593827016}
+{'loss': 0.0348, 'grad_norm': 1.2236347198486328, 'learning_rate': 0.00020628932911603127, 'epoch': 1.0609083440910692}
+{'loss': 0.0396, 'grad_norm': 0.30661800503730774, 'learning_rate': 0.00020578991176960212, 'epoch': 1.0656026287994367}
+{'loss': 0.037, 'grad_norm': 0.36865106225013733, 'learning_rate': 0.00020529049442317296, 'epoch': 1.0702969135078042}
+{'loss': 0.0355, 'grad_norm': 0.936186671257019, 'learning_rate': 0.00020479107707674376, 'epoch': 1.0749911982161717}
+{'loss': 0.0377, 'grad_norm': 0.3175734579563141, 'learning_rate': 0.00020429165973031462, 'epoch': 1.0796854829245395}
+{'loss': 0.0358, 'grad_norm': 0.819927453994751, 'learning_rate': 0.00020379224238388545, 'epoch': 1.084379767632907}
+{'loss': 0.0335, 'grad_norm': 1.193419337272644, 'learning_rate': 0.00020329282503745629, 'epoch': 1.0890740523412745}
+{'loss': 0.0279, 'grad_norm': 0.4111098051071167, 'learning_rate': 0.00020279340769102712, 'epoch': 1.093768337049642}
+{'loss': 0.0353, 'grad_norm': 0.2857513427734375, 'learning_rate': 0.00020229399034459798, 'epoch': 1.0984626217580096}
+{'loss': 0.0361, 'grad_norm': 0.3073548972606659, 'learning_rate': 0.00020179457299816878, 'epoch': 1.103156906466377}
+{'loss': 0.0371, 'grad_norm': 0.44718918204307556, 'learning_rate': 0.00020129515565173962, 'epoch': 1.1078511911747448}
+{'loss': 0.034, 'grad_norm': 0.8224379420280457, 'learning_rate': 0.00020079573830531045, 'epoch': 1.1125454758831124}
+{'loss': 0.0363, 'grad_norm': 0.4873211681842804, 'learning_rate': 0.00020029632095888128, 'epoch': 1.11723976059148}
+{'loss': 0.0334, 'grad_norm': 0.7509588599205017, 'learning_rate': 0.00019979690361245214, 'epoch': 1.1219340452998474}
+{'loss': 0.0393, 'grad_norm': 0.1745205521583557, 'learning_rate': 0.00019929748626602294, 'epoch': 1.126628330008215}
+{'loss': 0.0393, 'grad_norm': 0.974782407283783, 'learning_rate': 0.00019879806891959378, 'epoch': 1.1313226147165825}
+{'loss': 0.0355, 'grad_norm': 0.6875446438789368, 'learning_rate': 0.00019829865157316464, 'epoch': 1.1360168994249502}
+{'loss': 0.036, 'grad_norm': 1.6244704723358154, 'learning_rate': 0.00019779923422673544, 'epoch': 1.1407111841333177}
+{'loss': 0.0322, 'grad_norm': 0.4404601454734802, 'learning_rate': 0.0001972998168803063, 'epoch': 1.1454054688416853}
+{'loss': 0.0323, 'grad_norm': 0.8011035323143005, 'learning_rate': 0.00019680039953387713, 'epoch': 1.1500997535500528}
+{'loss': 0.0349, 'grad_norm': 0.8969719409942627, 'learning_rate': 0.00019630098218744796, 'epoch': 1.1547940382584203}
+{'loss': 0.0438, 'grad_norm': 0.6362553834915161, 'learning_rate': 0.0001958015648410188, 'epoch': 1.159488322966788}
+{'loss': 0.0439, 'grad_norm': 0.38537460565567017, 'learning_rate': 0.00019530214749458966, 'epoch': 1.1641826076751556}
+{'loss': 0.0365, 'grad_norm': 0.17980358004570007, 'learning_rate': 0.00019480273014816046, 'epoch': 1.168876892383523}
+{'loss': 0.0337, 'grad_norm': 0.5015039443969727, 'learning_rate': 0.0001943033128017313, 'epoch': 1.1735711770918906}
+{'loss': 0.0319, 'grad_norm': 0.11080898344516754, 'learning_rate': 0.00019380389545530213, 'epoch': 1.1782654618002582}
+{'loss': 0.0284, 'grad_norm': 0.6711061000823975, 'learning_rate': 0.00019330447810887296, 'epoch': 1.1829597465086257}
+{'loss': 0.0391, 'grad_norm': 0.4399874210357666, 'learning_rate': 0.00019280506076244382, 'epoch': 1.1876540312169932}
+{'loss': 0.0369, 'grad_norm': 1.9227702617645264, 'learning_rate': 0.00019230564341601462, 'epoch': 1.192348315925361}
+{'loss': 0.0407, 'grad_norm': 0.35632699728012085, 'learning_rate': 0.00019180622606958546, 'epoch': 1.1970426006337285}
+{'loss': 0.0372, 'grad_norm': 0.8636627793312073, 'learning_rate': 0.00019130680872315631, 'epoch': 1.201736885342096}
+{'loss': 0.0302, 'grad_norm': 0.16537553071975708, 'learning_rate': 0.00019080739137672712, 'epoch': 1.2064311700504635}
+{'loss': 0.0347, 'grad_norm': 1.2925076484680176, 'learning_rate': 0.00019030797403029798, 'epoch': 1.211125454758831}
+{'loss': 0.0375, 'grad_norm': 0.7179821729660034, 'learning_rate': 0.0001898085566838688, 'epoch': 1.2158197394671988}
+{'loss': 0.0341, 'grad_norm': 0.45549508929252625, 'learning_rate': 0.00018930913933743964, 'epoch': 1.2205140241755663}
+{'loss': 0.0381, 'grad_norm': 0.18061432242393494, 'learning_rate': 0.00018880972199101048, 'epoch': 1.2252083088839338}
+{'loss': 0.0354, 'grad_norm': 0.7207800149917603, 'learning_rate': 0.00018831030464458128, 'epoch': 1.2299025935923014}
+{'loss': 0.0356, 'grad_norm': 0.8509967923164368, 'learning_rate': 0.00018781088729815214, 'epoch': 1.2345968783006689}
+{'loss': 0.0292, 'grad_norm': 0.7433207035064697, 'learning_rate': 0.00018731146995172297, 'epoch': 1.2392911630090364}
+{'loss': 0.0391, 'grad_norm': 0.4236384630203247, 'learning_rate': 0.0001868120526052938, 'epoch': 1.243985447717404}
+{'loss': 0.0348, 'grad_norm': 0.5652227401733398, 'learning_rate': 0.00018631263525886464, 'epoch': 1.2486797324257717}
+{'loss': 0.0312, 'grad_norm': 0.20531027019023895, 'learning_rate': 0.0001858132179124355, 'epoch': 1.2533740171341392}
+{'loss': 0.028, 'grad_norm': 0.17529535293579102, 'learning_rate': 0.0001853138005660063, 'epoch': 1.2580683018425067}
+{'loss': 0.0338, 'grad_norm': 0.8488712310791016, 'learning_rate': 0.00018481438321957713, 'epoch': 1.2627625865508743}
+{'loss': 0.0318, 'grad_norm': 0.4515705108642578, 'learning_rate': 0.000184314965873148, 'epoch': 1.2674568712592418}
+{'loss': 0.0349, 'grad_norm': 0.6366678476333618, 'learning_rate': 0.0001838155485267188, 'epoch': 1.2721511559676095}
+{'loss': 0.033, 'grad_norm': 0.3666245639324188, 'learning_rate': 0.00018331613118028966, 'epoch': 1.276845440675977}
+{'loss': 0.0371, 'grad_norm': 0.4257097840309143, 'learning_rate': 0.0001828167138338605, 'epoch': 1.2815397253843446}
+{'loss': 0.0338, 'grad_norm': 0.19995151460170746, 'learning_rate': 0.0001823172964874313, 'epoch': 1.286234010092712}
+{'loss': 0.0317, 'grad_norm': 0.08852244913578033, 'learning_rate': 0.00018181787914100215, 'epoch': 1.2909282948010796}
+{'loss': 0.0368, 'grad_norm': 0.7288026809692383, 'learning_rate': 0.00018131846179457296, 'epoch': 1.2956225795094474}
+{'loss': 0.0391, 'grad_norm': 0.17698140442371368, 'learning_rate': 0.00018081904444814382, 'epoch': 1.3003168642178147}
+{'loss': 0.035, 'grad_norm': 0.3329766094684601, 'learning_rate': 0.00018031962710171465, 'epoch': 1.3050111489261824}
+{'loss': 0.0349, 'grad_norm': 0.41846346855163574, 'learning_rate': 0.00017982020975528548, 'epoch': 1.30970543363455}
+{'loss': 0.0325, 'grad_norm': 0.4552324116230011, 'learning_rate': 0.00017932079240885632, 'epoch': 1.3143997183429175}
+{'loss': 0.0299, 'grad_norm': 0.39054495096206665, 'learning_rate': 0.00017882137506242718, 'epoch': 1.319094003051285}
+{'loss': 0.0372, 'grad_norm': 0.33087292313575745, 'learning_rate': 0.00017832195771599798, 'epoch': 1.3237882877596525}
+{'loss': 0.0303, 'grad_norm': 1.0423479080200195, 'learning_rate': 0.0001778225403695688, 'epoch': 1.3284825724680203}
+{'loss': 0.0322, 'grad_norm': 0.31839069724082947, 'learning_rate': 0.00017732312302313967, 'epoch': 1.3331768571763878}
+{'loss': 0.0325, 'grad_norm': 0.27184048295021057, 'learning_rate': 0.00017682370567671048, 'epoch': 1.3378711418847553}
+{'loss': 0.0317, 'grad_norm': 3.0353758335113525, 'learning_rate': 0.00017632428833028134, 'epoch': 1.3425654265931228}
+{'loss': 0.0352, 'grad_norm': 0.5584008097648621, 'learning_rate': 0.00017582487098385217, 'epoch': 1.3472597113014904}
+{'loss': 0.0349, 'grad_norm': 0.5997886061668396, 'learning_rate': 0.00017532545363742297, 'epoch': 1.351953996009858}
+{'loss': 0.038, 'grad_norm': 0.7187517285346985, 'learning_rate': 0.00017482603629099383, 'epoch': 1.3566482807182256}
+{'loss': 0.0419, 'grad_norm': 0.35763677954673767, 'learning_rate': 0.00017432661894456464, 'epoch': 1.3613425654265932}
+{'loss': 0.0369, 'grad_norm': 0.19677981734275818, 'learning_rate': 0.0001738272015981355, 'epoch': 1.3660368501349607}
+{'loss': 0.036, 'grad_norm': 0.9805334210395813, 'learning_rate': 0.00017332778425170633, 'epoch': 1.3707311348433282}
+{'loss': 0.0386, 'grad_norm': 0.44955235719680786, 'learning_rate': 0.00017282836690527716, 'epoch': 1.3754254195516957}
+{'loss': 0.0323, 'grad_norm': 0.7881157994270325, 'learning_rate': 0.000172328949558848, 'epoch': 1.3801197042600633}
+{'loss': 0.0363, 'grad_norm': 0.3141586184501648, 'learning_rate': 0.00017182953221241885, 'epoch': 1.384813988968431}
+{'loss': 0.0328, 'grad_norm': 0.6549561619758606, 'learning_rate': 0.00017133011486598966, 'epoch': 1.3895082736767985}
+{'loss': 0.0297, 'grad_norm': 0.3938387334346771, 'learning_rate': 0.0001708306975195605, 'epoch': 1.394202558385166}
+{'loss': 0.0345, 'grad_norm': 0.2812821567058563, 'learning_rate': 0.00017033128017313135, 'epoch': 1.3988968430935336}
+{'loss': 0.0294, 'grad_norm': 0.42446231842041016, 'learning_rate': 0.00016983186282670216, 'epoch': 1.403591127801901}
+{'loss': 0.0383, 'grad_norm': 0.3609371781349182, 'learning_rate': 0.00016933244548027302, 'epoch': 1.4082854125102688}
+{'loss': 0.0336, 'grad_norm': 0.6220172643661499, 'learning_rate': 0.00016883302813384385, 'epoch': 1.4129796972186364}
+{'loss': 0.0389, 'grad_norm': 0.15366236865520477, 'learning_rate': 0.00016833361078741465, 'epoch': 1.417673981927004}
+{'loss': 0.0291, 'grad_norm': 0.215032160282135, 'learning_rate': 0.0001678341934409855, 'epoch': 1.4223682666353714}
+{'loss': 0.0263, 'grad_norm': 0.6333544254302979, 'learning_rate': 0.00016733477609455632, 'epoch': 1.427062551343739}
+{'loss': 0.0356, 'grad_norm': 0.46788108348846436, 'learning_rate': 0.00016683535874812718, 'epoch': 1.4317568360521067}
+{'loss': 0.0357, 'grad_norm': 0.44967201352119446, 'learning_rate': 0.000166335941401698, 'epoch': 1.436451120760474}
+{'loss': 0.0288, 'grad_norm': 0.9364657402038574, 'learning_rate': 0.00016583652405526881, 'epoch': 1.4411454054688417}
+{'loss': 0.0369, 'grad_norm': 0.8401787877082825, 'learning_rate': 0.00016533710670883967, 'epoch': 1.4458396901772093}
+{'loss': 0.0323, 'grad_norm': 0.14592859148979187, 'learning_rate': 0.0001648376893624105, 'epoch': 1.4505339748855768}
+{'loss': 0.0367, 'grad_norm': 1.2066445350646973, 'learning_rate': 0.00016433827201598134, 'epoch': 1.4552282595939443}
+{'loss': 0.0315, 'grad_norm': 0.7271937727928162, 'learning_rate': 0.00016383885466955217, 'epoch': 1.4599225443023118}
+{'loss': 0.0385, 'grad_norm': 0.2227245718240738, 'learning_rate': 0.00016333943732312303, 'epoch': 1.4646168290106796}
+{'loss': 0.0294, 'grad_norm': 0.6232637763023376, 'learning_rate': 0.00016284001997669384, 'epoch': 1.469311113719047}
+{'loss': 0.03, 'grad_norm': 1.41399085521698, 'learning_rate': 0.0001623406026302647, 'epoch': 1.4740053984274146}
+{'loss': 0.0347, 'grad_norm': 0.3389529585838318, 'learning_rate': 0.0001618411852838355, 'epoch': 1.4786996831357822}
+{'loss': 0.0344, 'grad_norm': 0.22108741104602814, 'learning_rate': 0.00016134176793740633, 'epoch': 1.4833939678441497}
+{'loss': 0.0292, 'grad_norm': 0.7288399338722229, 'learning_rate': 0.0001608423505909772, 'epoch': 1.4880882525525174}
+{'loss': 0.0336, 'grad_norm': 0.868157148361206, 'learning_rate': 0.000160342933244548, 'epoch': 1.492782537260885}
+{'loss': 0.0263, 'grad_norm': 0.8583095669746399, 'learning_rate': 0.00015984351589811886, 'epoch': 1.4974768219692525}
+{'loss': 0.0316, 'grad_norm': 1.0888530015945435, 'learning_rate': 0.0001593440985516897, 'epoch': 1.50217110667762}
+{'loss': 0.0357, 'grad_norm': 0.5400999784469604, 'learning_rate': 0.0001588446812052605, 'epoch': 1.5068653913859875}
+{'loss': 0.0324, 'grad_norm': 0.34391409158706665, 'learning_rate': 0.00015834526385883135, 'epoch': 1.5115596760943553}
+{'loss': 0.0358, 'grad_norm': 0.5313965678215027, 'learning_rate': 0.00015784584651240218, 'epoch': 1.5162539608027226}
+{'loss': 0.0276, 'grad_norm': 0.19704802334308624, 'learning_rate': 0.00015734642916597302, 'epoch': 1.5209482455110903}
+{'loss': 0.0285, 'grad_norm': 0.6073236465454102, 'learning_rate': 0.00015684701181954385, 'epoch': 1.5256425302194578}
+{'loss': 0.0312, 'grad_norm': 0.9011306762695312, 'learning_rate': 0.0001563475944731147, 'epoch': 1.5303368149278254}
+{'loss': 0.0377, 'grad_norm': 0.11297085881233215, 'learning_rate': 0.00015584817712668551, 'epoch': 1.5350310996361929}
+{'loss': 0.0341, 'grad_norm': 1.1250871419906616, 'learning_rate': 0.00015534875978025637, 'epoch': 1.5397253843445604}
+{'loss': 0.0327, 'grad_norm': 0.7758405804634094, 'learning_rate': 0.00015484934243382718, 'epoch': 1.5444196690529282}
+{'loss': 0.0375, 'grad_norm': 0.3418926000595093, 'learning_rate': 0.000154349925087398, 'epoch': 1.5491139537612955}
+{'loss': 0.0291, 'grad_norm': 0.40804561972618103, 'learning_rate': 0.00015385050774096887, 'epoch': 1.5538082384696632}
+{'loss': 0.0288, 'grad_norm': 0.8618687987327576, 'learning_rate': 0.00015335109039453968, 'epoch': 1.5585025231780307}
+{'loss': 0.0363, 'grad_norm': 0.6972735524177551, 'learning_rate': 0.00015285167304811053, 'epoch': 1.5631968078863983}
+{'loss': 0.0314, 'grad_norm': 0.6975640654563904, 'learning_rate': 0.00015235225570168137, 'epoch': 1.567891092594766}
+{'loss': 0.0339, 'grad_norm': 1.7424052953720093, 'learning_rate': 0.00015185283835525217, 'epoch': 1.5725853773031333}
+{'loss': 0.0366, 'grad_norm': 0.20620912313461304, 'learning_rate': 0.00015135342100882303, 'epoch': 1.577279662011501}
+{'loss': 0.0312, 'grad_norm': 0.2566109597682953, 'learning_rate': 0.00015085400366239386, 'epoch': 1.5819739467198686}
+{'loss': 0.0382, 'grad_norm': 0.36109650135040283, 'learning_rate': 0.0001503545863159647, 'epoch': 1.586668231428236}
+{'loss': 0.031, 'grad_norm': 0.4704512357711792, 'learning_rate': 0.00014985516896953553, 'epoch': 1.5913625161366038}
+{'loss': 0.0284, 'grad_norm': 0.3454282581806183, 'learning_rate': 0.00014935575162310636, 'epoch': 1.5960568008449711}
+{'loss': 0.0314, 'grad_norm': 0.5343864560127258, 'learning_rate': 0.0001488563342766772, 'epoch': 1.600751085553339}
+{'loss': 0.0353, 'grad_norm': 0.8258936405181885, 'learning_rate': 0.00014835691693024803, 'epoch': 1.6054453702617064}
+{'loss': 0.0336, 'grad_norm': 0.25939637422561646, 'learning_rate': 0.00014785749958381886, 'epoch': 1.610139654970074}
+{'loss': 0.036, 'grad_norm': 0.8812662363052368, 'learning_rate': 0.0001473580822373897, 'epoch': 1.6148339396784415}
+{'loss': 0.0289, 'grad_norm': 0.3766724467277527, 'learning_rate': 0.00014685866489096052, 'epoch': 1.619528224386809}
+{'loss': 0.0356, 'grad_norm': 0.3379002511501312, 'learning_rate': 0.00014635924754453138, 'epoch': 1.6242225090951767}
+{'loss': 0.0319, 'grad_norm': 0.2545306980609894, 'learning_rate': 0.0001458598301981022, 'epoch': 1.628916793803544}
+{'loss': 0.0294, 'grad_norm': 0.12014894932508469, 'learning_rate': 0.00014536041285167302, 'epoch': 1.6336110785119118}
+{'loss': 0.0266, 'grad_norm': 0.6991287469863892, 'learning_rate': 0.00014486099550524388, 'epoch': 1.6383053632202793}
+{'loss': 0.0326, 'grad_norm': 0.4829292595386505, 'learning_rate': 0.0001443615781588147, 'epoch': 1.6429996479286468}
+{'loss': 0.0284, 'grad_norm': 0.6169763803482056, 'learning_rate': 0.00014386216081238554, 'epoch': 1.6476939326370146}
+{'loss': 0.0256, 'grad_norm': 0.48459234833717346, 'learning_rate': 0.00014336274346595637, 'epoch': 1.6523882173453819}
+{'loss': 0.0268, 'grad_norm': 0.39417627453804016, 'learning_rate': 0.0001428633261195272, 'epoch': 1.6570825020537496}
+{'loss': 0.0288, 'grad_norm': 0.2421046942472458, 'learning_rate': 0.00014236390877309804, 'epoch': 1.6617767867621172}
+{'loss': 0.0271, 'grad_norm': 0.49976158142089844, 'learning_rate': 0.00014186449142666887, 'epoch': 1.6664710714704847}
+{'loss': 0.0279, 'grad_norm': 1.0311038494110107, 'learning_rate': 0.0001413650740802397, 'epoch': 1.6711653561788522}
+{'loss': 0.0373, 'grad_norm': 0.9020132422447205, 'learning_rate': 0.00014086565673381054, 'epoch': 1.6758596408872197}
+{'loss': 0.0335, 'grad_norm': 0.9425762295722961, 'learning_rate': 0.00014036623938738137, 'epoch': 1.6805539255955875}
+{'loss': 0.039, 'grad_norm': 0.16730712354183197, 'learning_rate': 0.0001398668220409522, 'epoch': 1.6852482103039548}
+{'loss': 0.0356, 'grad_norm': 0.7098519206047058, 'learning_rate': 0.00013936740469452306, 'epoch': 1.6899424950123225}
+{'loss': 0.0262, 'grad_norm': 0.11779343336820602, 'learning_rate': 0.00013886798734809387, 'epoch': 1.69463677972069}
+{'loss': 0.0236, 'grad_norm': 1.2137854099273682, 'learning_rate': 0.0001383685700016647, 'epoch': 1.6993310644290576}
+{'loss': 0.026, 'grad_norm': 1.5263879299163818, 'learning_rate': 0.00013786915265523556, 'epoch': 1.7040253491374253}
+{'loss': 0.0298, 'grad_norm': 0.8856720328330994, 'learning_rate': 0.0001373697353088064, 'epoch': 1.7087196338457926}
+{'loss': 0.0336, 'grad_norm': 0.1799309104681015, 'learning_rate': 0.00013687031796237722, 'epoch': 1.7134139185541604}
+{'loss': 0.0299, 'grad_norm': 0.3265199363231659, 'learning_rate': 0.00013637090061594805, 'epoch': 1.7181082032625279}
+{'loss': 0.0297, 'grad_norm': 1.368518352508545, 'learning_rate': 0.00013587148326951889, 'epoch': 1.7228024879708954}
+{'loss': 0.0356, 'grad_norm': 0.5918983221054077, 'learning_rate': 0.00013537206592308972, 'epoch': 1.7274967726792632}
+{'loss': 0.0277, 'grad_norm': 0.29596906900405884, 'learning_rate': 0.00013487264857666055, 'epoch': 1.7321910573876305}
+{'loss': 0.0317, 'grad_norm': 0.3954974412918091, 'learning_rate': 0.00013437323123023138, 'epoch': 1.7368853420959982}
+{'loss': 0.0294, 'grad_norm': 0.6437128782272339, 'learning_rate': 0.00013387381388380221, 'epoch': 1.7415796268043657}
+{'loss': 0.0295, 'grad_norm': 0.057520542293787, 'learning_rate': 0.00013337439653737305, 'epoch': 1.7462739115127333}
+{'loss': 0.0373, 'grad_norm': 0.4306778311729431, 'learning_rate': 0.00013287497919094388, 'epoch': 1.7509681962211008}
+{'loss': 0.0299, 'grad_norm': 0.2779330611228943, 'learning_rate': 0.00013237556184451474, 'epoch': 1.7556624809294683}
+{'loss': 0.0296, 'grad_norm': 0.1430247277021408, 'learning_rate': 0.00013187614449808554, 'epoch': 1.760356765637836}
+{'loss': 0.032, 'grad_norm': 0.2390141636133194, 'learning_rate': 0.00013137672715165638, 'epoch': 1.7650510503462034}
+{'loss': 0.03, 'grad_norm': 0.41716620326042175, 'learning_rate': 0.0001308773098052272, 'epoch': 1.769745335054571}
+{'loss': 0.0316, 'grad_norm': 0.4908375144004822, 'learning_rate': 0.00013037789245879807, 'epoch': 1.7744396197629386}
+{'loss': 0.0328, 'grad_norm': 0.09044443070888519, 'learning_rate': 0.0001298784751123689, 'epoch': 1.7791339044713061}
+{'loss': 0.0317, 'grad_norm': 0.5025484561920166, 'learning_rate': 0.00012937905776593973, 'epoch': 1.783828189179674}
+{'loss': 0.0347, 'grad_norm': 0.1909642517566681, 'learning_rate': 0.00012887964041951056, 'epoch': 1.7885224738880412}
+{'loss': 0.0326, 'grad_norm': 0.7073972821235657, 'learning_rate': 0.0001283802230730814, 'epoch': 1.793216758596409}
+{'loss': 0.0306, 'grad_norm': 0.4767608046531677, 'learning_rate': 0.00012788080572665223, 'epoch': 1.7979110433047765}
+{'loss': 0.0304, 'grad_norm': 0.4103621244430542, 'learning_rate': 0.00012738138838022306, 'epoch': 1.802605328013144}
+{'loss': 0.0279, 'grad_norm': 0.514445424079895, 'learning_rate': 0.0001268819710337939, 'epoch': 1.8072996127215115}
+{'loss': 0.0296, 'grad_norm': 0.39884448051452637, 'learning_rate': 0.00012638255368736473, 'epoch': 1.811993897429879}
+{'loss': 0.0337, 'grad_norm': 0.17519068717956543, 'learning_rate': 0.00012588313634093556, 'epoch': 1.8166881821382468}
+{'loss': 0.0381, 'grad_norm': 0.3506346344947815, 'learning_rate': 0.00012538371899450642, 'epoch': 1.821382466846614}
+{'loss': 0.0251, 'grad_norm': 0.24988633394241333, 'learning_rate': 0.00012488430164807722, 'epoch': 1.8260767515549818}
+{'loss': 0.0315, 'grad_norm': 0.30395522713661194, 'learning_rate': 0.00012438488430164806, 'epoch': 1.8307710362633494}
+{'loss': 0.0299, 'grad_norm': 0.3323245644569397, 'learning_rate': 0.0001238854669552189, 'epoch': 1.8354653209717169}
+{'loss': 0.0284, 'grad_norm': 0.22448809444904327, 'learning_rate': 0.00012338604960878975, 'epoch': 1.8401596056800846}
+{'loss': 0.0345, 'grad_norm': 0.3947063386440277, 'learning_rate': 0.00012288663226236058, 'epoch': 1.844853890388452}
+{'loss': 0.0306, 'grad_norm': 0.3142572343349457, 'learning_rate': 0.00012238721491593138, 'epoch': 1.8495481750968197}
+{'loss': 0.0338, 'grad_norm': 0.2291126251220703, 'learning_rate': 0.00012188779756950224, 'epoch': 1.8542424598051872}
+{'loss': 0.0338, 'grad_norm': 0.11617811024188995, 'learning_rate': 0.00012138838022307308, 'epoch': 1.8589367445135547}
+{'loss': 0.0298, 'grad_norm': 0.4870585501194, 'learning_rate': 0.00012088896287664391, 'epoch': 1.8636310292219225}
+{'loss': 0.029, 'grad_norm': 0.5476608872413635, 'learning_rate': 0.00012038954553021473, 'epoch': 1.8683253139302898}
+{'loss': 0.0275, 'grad_norm': 0.3226909041404724, 'learning_rate': 0.00011989012818378557, 'epoch': 1.8730195986386575}
+{'loss': 0.0323, 'grad_norm': 0.11820892244577408, 'learning_rate': 0.0001193907108373564, 'epoch': 1.877713883347025}
+{'loss': 0.0381, 'grad_norm': 0.2563507854938507, 'learning_rate': 0.00011889129349092724, 'epoch': 1.8824081680553926}
+{'loss': 0.0265, 'grad_norm': 0.18423353135585785, 'learning_rate': 0.00011839187614449808, 'epoch': 1.88710245276376}
+{'loss': 0.0381, 'grad_norm': 0.25361213088035583, 'learning_rate': 0.00011789245879806892, 'epoch': 1.8917967374721276}
+{'loss': 0.0289, 'grad_norm': 0.29793810844421387, 'learning_rate': 0.00011739304145163975, 'epoch': 1.8964910221804954}
+{'loss': 0.0328, 'grad_norm': 0.801575779914856, 'learning_rate': 0.00011689362410521057, 'epoch': 1.9011853068888627}
+{'loss': 0.0357, 'grad_norm': 0.3099954128265381, 'learning_rate': 0.00011639420675878141, 'epoch': 1.9058795915972304}
+{'loss': 0.0296, 'grad_norm': 0.7879944443702698, 'learning_rate': 0.00011589478941235224, 'epoch': 1.910573876305598}
+{'loss': 0.0297, 'grad_norm': 0.6285048723220825, 'learning_rate': 0.00011539537206592308, 'epoch': 1.9152681610139655}
+{'loss': 0.0302, 'grad_norm': 0.18025994300842285, 'learning_rate': 0.00011489595471949392, 'epoch': 1.9199624457223332}
+{'loss': 0.029, 'grad_norm': 0.9970089197158813, 'learning_rate': 0.00011439653737306475, 'epoch': 1.9246567304307005}
+{'loss': 0.0323, 'grad_norm': 0.7583498358726501, 'learning_rate': 0.00011389712002663557, 'epoch': 1.9293510151390683}
+{'loss': 0.0328, 'grad_norm': 1.5280660390853882, 'learning_rate': 0.0001133977026802064, 'epoch': 1.9340452998474358}
+{'loss': 0.0264, 'grad_norm': 0.10894960165023804, 'learning_rate': 0.00011289828533377725, 'epoch': 1.9387395845558033}
+{'loss': 0.0287, 'grad_norm': 0.6083959341049194, 'learning_rate': 0.00011239886798734808, 'epoch': 1.9434338692641708}
+{'loss': 0.032, 'grad_norm': 0.9430005550384521, 'learning_rate': 0.00011189945064091892, 'epoch': 1.9481281539725384}
+{'loss': 0.0293, 'grad_norm': 0.8175967335700989, 'learning_rate': 0.00011140003329448976, 'epoch': 1.952822438680906}
+{'loss': 0.0302, 'grad_norm': 0.32419508695602417, 'learning_rate': 0.0001109006159480606, 'epoch': 1.9575167233892734}
+{'loss': 0.0355, 'grad_norm': 0.1497696489095688, 'learning_rate': 0.00011040119860163141, 'epoch': 1.9622110080976412}
+{'loss': 0.0261, 'grad_norm': 0.4769565165042877, 'learning_rate': 0.00010990178125520225, 'epoch': 1.9669052928060087}
+{'loss': 0.0326, 'grad_norm': 0.33954352140426636, 'learning_rate': 0.00010940236390877309, 'epoch': 1.9715995775143762}
+{'loss': 0.0282, 'grad_norm': 0.18981175124645233, 'learning_rate': 0.00010890294656234392, 'epoch': 1.976293862222744}
+{'loss': 0.0309, 'grad_norm': 0.12123978137969971, 'learning_rate': 0.00010840352921591476, 'epoch': 1.9809881469311112}
+{'loss': 0.0327, 'grad_norm': 0.6589539051055908, 'learning_rate': 0.0001079041118694856, 'epoch': 1.985682431639479}
+{'loss': 0.0305, 'grad_norm': 0.5673046708106995, 'learning_rate': 0.00010740469452305643, 'epoch': 1.9903767163478465}
+{'loss': 0.0303, 'grad_norm': 0.45276108384132385, 'learning_rate': 0.00010690527717662725, 'epoch': 1.995071001056214}
+{'loss': 0.0301, 'grad_norm': 0.5682896971702576, 'learning_rate': 0.00010640585983019808, 'epoch': 1.9997652857645816}
+
+>>> Epoch 1: running per-task generative eval...
+                boolq: 2378/3270 = 0.7272
+                 piqa: 1608/1838 = 0.8749
+          social_i_qa: 1618/1954 = 0.8280
+            hellaswag: 9349/10042 = 0.9310
+           winogrande: 1077/1267 = 0.8500
+        ARC-Challenge: 922/1172 = 0.7867
+             ARC-Easy: 2178/2376 = 0.9167
+           openbookqa: 423/500 = 0.8460
+                  AVG: 0.8451
+     *** NEW BEST AVG = 0.8451 at epoch 1 ***
+Saved adaptation weights to ./output/llama3_cs170k_QKVO_r32_360_360_lr3e-4_d0.005_ep3_s25/best_checkpoint/adaptation_weights.pt
+{'loss': 0.0202, 'grad_norm': 0.30575501918792725, 'learning_rate': 0.00010590644248376893, 'epoch': 2.004459570472949}
+{'loss': 0.0222, 'grad_norm': 0.08497746288776398, 'learning_rate': 0.00010540702513733976, 'epoch': 2.009153855181317}
+{'loss': 0.0159, 'grad_norm': 0.0867370218038559, 'learning_rate': 0.0001049076077909106, 'epoch': 2.013848139889684}
+{'loss': 0.0176, 'grad_norm': 1.5692161321640015, 'learning_rate': 0.00010440819044448143, 'epoch': 2.018542424598052}
+{'loss': 0.0177, 'grad_norm': 0.2181415855884552, 'learning_rate': 0.00010390877309805227, 'epoch': 2.0232367093064196}
+{'loss': 0.0171, 'grad_norm': 0.10567887127399445, 'learning_rate': 0.00010340935575162309, 'epoch': 2.027930994014787}
+{'loss': 0.0139, 'grad_norm': 0.3079514801502228, 'learning_rate': 0.00010290993840519392, 'epoch': 2.0326252787231547}
+{'loss': 0.0224, 'grad_norm': 0.5976635813713074, 'learning_rate': 0.00010241052105876477, 'epoch': 2.037319563431522}
+{'loss': 0.0249, 'grad_norm': 0.3481992781162262, 'learning_rate': 0.0001019111037123356, 'epoch': 2.0420138481398897}
+{'loss': 0.015, 'grad_norm': 0.024073848500847816, 'learning_rate': 0.00010141168636590643, 'epoch': 2.046708132848257}
+{'loss': 0.029, 'grad_norm': 0.44842854142189026, 'learning_rate': 0.00010091226901947727, 'epoch': 2.051402417556625}
+{'loss': 0.0244, 'grad_norm': 0.0998087227344513, 'learning_rate': 0.00010041285167304811, 'epoch': 2.0560967022649925}
+{'loss': 0.0204, 'grad_norm': 0.22857411205768585, 'learning_rate': 9.991343432661893e-05, 'epoch': 2.06079098697336}
+{'loss': 0.0171, 'grad_norm': 0.2608380615711212, 'learning_rate': 9.941401698018976e-05, 'epoch': 2.0654852716817276}
+{'loss': 0.0181, 'grad_norm': 0.30713239312171936, 'learning_rate': 9.891459963376061e-05, 'epoch': 2.070179556390095}
+{'loss': 0.0148, 'grad_norm': 0.015075404196977615, 'learning_rate': 9.841518228733144e-05, 'epoch': 2.0748738410984626}
+{'loss': 0.0227, 'grad_norm': 0.1090783178806305, 'learning_rate': 9.791576494090227e-05, 'epoch': 2.0795681258068304}
+{'loss': 0.0213, 'grad_norm': 0.03054146282374859, 'learning_rate': 9.741634759447309e-05, 'epoch': 2.0842624105151977}
+{'loss': 0.0199, 'grad_norm': 0.48193109035491943, 'learning_rate': 9.691693024804394e-05, 'epoch': 2.0889566952235654}
+{'loss': 0.0195, 'grad_norm': 0.1675243228673935, 'learning_rate': 9.641751290161477e-05, 'epoch': 2.0936509799319327}
+{'loss': 0.0242, 'grad_norm': 0.204559326171875, 'learning_rate': 9.59180955551856e-05, 'epoch': 2.0983452646403005}
+{'loss': 0.0206, 'grad_norm': 0.3253144919872284, 'learning_rate': 9.541867820875645e-05, 'epoch': 2.1030395493486678}
+{'loss': 0.0188, 'grad_norm': 0.17523068189620972, 'learning_rate': 9.491926086232728e-05, 'epoch': 2.1077338340570355}
+{'loss': 0.0145, 'grad_norm': 0.676631510257721, 'learning_rate': 9.441984351589811e-05, 'epoch': 2.1124281187654033}
+{'loss': 0.0244, 'grad_norm': 0.22304612398147583, 'learning_rate': 9.392042616946893e-05, 'epoch': 2.1171224034737706}
+{'loss': 0.017, 'grad_norm': 1.1044225692749023, 'learning_rate': 9.342100882303978e-05, 'epoch': 2.1218166881821383}
+{'loss': 0.0186, 'grad_norm': 0.1458127498626709, 'learning_rate': 9.292159147661061e-05, 'epoch': 2.1265109728905056}
+{'loss': 0.0209, 'grad_norm': 0.8372846245765686, 'learning_rate': 9.242217413018144e-05, 'epoch': 2.1312052575988734}
+{'loss': 0.0203, 'grad_norm': 0.28199055790901184, 'learning_rate': 9.192275678375229e-05, 'epoch': 2.135899542307241}
+{'loss': 0.0249, 'grad_norm': 0.3255910575389862, 'learning_rate': 9.142333943732312e-05, 'epoch': 2.1405938270156084}
+{'loss': 0.0149, 'grad_norm': 0.6752558350563049, 'learning_rate': 9.092392209089395e-05, 'epoch': 2.145288111723976}
+{'loss': 0.0174, 'grad_norm': 0.1808726191520691, 'learning_rate': 9.042450474446477e-05, 'epoch': 2.1499823964323435}
+{'loss': 0.0204, 'grad_norm': 0.027803488075733185, 'learning_rate': 8.992508739803562e-05, 'epoch': 2.154676681140711}
+{'loss': 0.0159, 'grad_norm': 0.8256373405456543, 'learning_rate': 8.942567005160645e-05, 'epoch': 2.159370965849079}
+{'loss': 0.0207, 'grad_norm': 0.5609787106513977, 'learning_rate': 8.892625270517728e-05, 'epoch': 2.1640652505574463}
+{'loss': 0.0169, 'grad_norm': 0.1459706723690033, 'learning_rate': 8.842683535874813e-05, 'epoch': 2.168759535265814}
+{'loss': 0.0121, 'grad_norm': 0.049716848880052567, 'learning_rate': 8.792741801231896e-05, 'epoch': 2.1734538199741813}
+{'loss': 0.0224, 'grad_norm': 0.9378687739372253, 'learning_rate': 8.742800066588979e-05, 'epoch': 2.178148104682549}
+{'loss': 0.0211, 'grad_norm': 0.1901104599237442, 'learning_rate': 8.692858331946061e-05, 'epoch': 2.182842389390917}
+{'loss': 0.0172, 'grad_norm': 0.47371912002563477, 'learning_rate': 8.642916597303146e-05, 'epoch': 2.187536674099284}
+{'loss': 0.0197, 'grad_norm': 0.425922691822052, 'learning_rate': 8.592974862660229e-05, 'epoch': 2.192230958807652}
+{'loss': 0.0192, 'grad_norm': 0.0704912319779396, 'learning_rate': 8.543033128017312e-05, 'epoch': 2.196925243516019}
+{'loss': 0.0179, 'grad_norm': 0.48604169487953186, 'learning_rate': 8.493091393374397e-05, 'epoch': 2.201619528224387}
+{'loss': 0.0206, 'grad_norm': 0.5638009905815125, 'learning_rate': 8.44314965873148e-05, 'epoch': 2.206313812932754}
+{'loss': 0.0185, 'grad_norm': 0.42924240231513977, 'learning_rate': 8.393207924088563e-05, 'epoch': 2.211008097641122}
+{'loss': 0.0219, 'grad_norm': 0.3661820888519287, 'learning_rate': 8.343266189445645e-05, 'epoch': 2.2157023823494897}
+{'loss': 0.0243, 'grad_norm': 0.4100973606109619, 'learning_rate': 8.29332445480273e-05, 'epoch': 2.220396667057857}
+{'loss': 0.019, 'grad_norm': 0.038645267486572266, 'learning_rate': 8.243382720159813e-05, 'epoch': 2.2250909517662247}
+{'loss': 0.0235, 'grad_norm': 0.28376689553260803, 'learning_rate': 8.193440985516896e-05, 'epoch': 2.229785236474592}
+{'loss': 0.017, 'grad_norm': 1.1647703647613525, 'learning_rate': 8.14349925087398e-05, 'epoch': 2.23447952118296}
+{'loss': 0.0182, 'grad_norm': 0.2176891565322876, 'learning_rate': 8.093557516231064e-05, 'epoch': 2.239173805891327}
+{'loss': 0.0158, 'grad_norm': 0.5866566896438599, 'learning_rate': 8.043615781588146e-05, 'epoch': 2.243868090599695}
+{'loss': 0.0156, 'grad_norm': 0.05987014248967171, 'learning_rate': 7.993674046945229e-05, 'epoch': 2.2485623753080626}
+{'loss': 0.0177, 'grad_norm': 0.17380011081695557, 'learning_rate': 7.943732312302314e-05, 'epoch': 2.25325666001643}
+{'loss': 0.0196, 'grad_norm': 0.5183389782905579, 'learning_rate': 7.893790577659397e-05, 'epoch': 2.2579509447247976}
+{'loss': 0.0184, 'grad_norm': 0.032861705869436264, 'learning_rate': 7.84384884301648e-05, 'epoch': 2.262645229433165}
+{'loss': 0.0182, 'grad_norm': 0.33343982696533203, 'learning_rate': 7.793907108373563e-05, 'epoch': 2.2673395141415327}
+{'loss': 0.0186, 'grad_norm': 0.4112478494644165, 'learning_rate': 7.743965373730648e-05, 'epoch': 2.2720337988499004}
+{'loss': 0.0227, 'grad_norm': 0.4462999999523163, 'learning_rate': 7.69402363908773e-05, 'epoch': 2.2767280835582677}
+{'loss': 0.0197, 'grad_norm': 0.19768527150154114, 'learning_rate': 7.644081904444813e-05, 'epoch': 2.2814223682666355}
+{'loss': 0.0202, 'grad_norm': 0.3405730724334717, 'learning_rate': 7.594140169801897e-05, 'epoch': 2.2861166529750028}
+{'loss': 0.0211, 'grad_norm': 1.0174717903137207, 'learning_rate': 7.544198435158981e-05, 'epoch': 2.2908109376833705}
+{'loss': 0.0152, 'grad_norm': 0.46660029888153076, 'learning_rate': 7.494256700516064e-05, 'epoch': 2.2955052223917383}
+{'loss': 0.0179, 'grad_norm': 0.13636313378810883, 'learning_rate': 7.444314965873147e-05, 'epoch': 2.3001995071001056}
+{'loss': 0.0206, 'grad_norm': 0.2528765797615051, 'learning_rate': 7.39437323123023e-05, 'epoch': 2.3048937918084733}
+{'loss': 0.0198, 'grad_norm': 0.1144634485244751, 'learning_rate': 7.344431496587314e-05, 'epoch': 2.3095880765168406}
+{'loss': 0.0201, 'grad_norm': 0.26927751302719116, 'learning_rate': 7.294489761944398e-05, 'epoch': 2.3142823612252084}
+{'loss': 0.0216, 'grad_norm': 0.12010243535041809, 'learning_rate': 7.244548027301481e-05, 'epoch': 2.318976645933576}
+{'loss': 0.0249, 'grad_norm': 0.8952875137329102, 'learning_rate': 7.194606292658565e-05, 'epoch': 2.3236709306419434}
+{'loss': 0.0213, 'grad_norm': 0.3684180676937103, 'learning_rate': 7.144664558015648e-05, 'epoch': 2.328365215350311}
+{'loss': 0.0239, 'grad_norm': 0.10855049639940262, 'learning_rate': 7.094722823372731e-05, 'epoch': 2.3330595000586785}
+{'loss': 0.0171, 'grad_norm': 0.6215406060218811, 'learning_rate': 7.044781088729814e-05, 'epoch': 2.337753784767046}
+{'loss': 0.0188, 'grad_norm': 0.40975645184516907, 'learning_rate': 6.994839354086898e-05, 'epoch': 2.3424480694754135}
+{'loss': 0.0204, 'grad_norm': 0.22228890657424927, 'learning_rate': 6.944897619443982e-05, 'epoch': 2.3471423541837813}
+{'loss': 0.0184, 'grad_norm': 0.32152867317199707, 'learning_rate': 6.894955884801065e-05, 'epoch': 2.351836638892149}
+{'loss': 0.0229, 'grad_norm': 0.00915523897856474, 'learning_rate': 6.845014150158149e-05, 'epoch': 2.3565309236005163}
+{'loss': 0.0204, 'grad_norm': 0.1952357143163681, 'learning_rate': 6.795072415515232e-05, 'epoch': 2.361225208308884}
+{'loss': 0.0179, 'grad_norm': 0.36185887455940247, 'learning_rate': 6.745130680872315e-05, 'epoch': 2.3659194930172514}
+{'loss': 0.0223, 'grad_norm': 0.06802646815776825, 'learning_rate': 6.695188946229398e-05, 'epoch': 2.370613777725619}
+{'loss': 0.0197, 'grad_norm': 0.24694253504276276, 'learning_rate': 6.645247211586481e-05, 'epoch': 2.3753080624339864}
+{'loss': 0.0183, 'grad_norm': 0.00855519250035286, 'learning_rate': 6.595305476943566e-05, 'epoch': 2.380002347142354}
+{'loss': 0.0158, 'grad_norm': 0.04791446030139923, 'learning_rate': 6.545363742300648e-05, 'epoch': 2.384696631850722}
+{'loss': 0.0163, 'grad_norm': 0.12511780858039856, 'learning_rate': 6.495422007657733e-05, 'epoch': 2.389390916559089}
+{'loss': 0.0189, 'grad_norm': 0.6143779158592224, 'learning_rate': 6.445480273014816e-05, 'epoch': 2.394085201267457}
+{'loss': 0.0164, 'grad_norm': 0.2673954665660858, 'learning_rate': 6.395538538371899e-05, 'epoch': 2.3987794859758242}
+{'loss': 0.0207, 'grad_norm': 0.37602177262306213, 'learning_rate': 6.345596803728982e-05, 'epoch': 2.403473770684192}
+{'loss': 0.0221, 'grad_norm': 0.08083198219537735, 'learning_rate': 6.295655069086065e-05, 'epoch': 2.4081680553925597}
+{'loss': 0.0158, 'grad_norm': 0.4101751446723938, 'learning_rate': 6.245713334443149e-05, 'epoch': 2.412862340100927}
+{'loss': 0.0187, 'grad_norm': 0.7917657494544983, 'learning_rate': 6.195771599800232e-05, 'epoch': 2.417556624809295}
+{'loss': 0.0182, 'grad_norm': 0.6421234607696533, 'learning_rate': 6.145829865157316e-05, 'epoch': 2.422250909517662}
+{'loss': 0.0169, 'grad_norm': 0.08649276942014694, 'learning_rate': 6.095888130514399e-05, 'epoch': 2.42694519422603}
+{'loss': 0.0237, 'grad_norm': 0.5128574967384338, 'learning_rate': 6.045946395871483e-05, 'epoch': 2.4316394789343976}
+{'loss': 0.0155, 'grad_norm': 0.21775053441524506, 'learning_rate': 5.996004661228566e-05, 'epoch': 2.436333763642765}
+{'loss': 0.0233, 'grad_norm': 0.23341402411460876, 'learning_rate': 5.9460629265856494e-05, 'epoch': 2.4410280483511326}
+{'loss': 0.021, 'grad_norm': 0.7505999207496643, 'learning_rate': 5.8961211919427326e-05, 'epoch': 2.4457223330595}
+{'loss': 0.0199, 'grad_norm': 0.4489763677120209, 'learning_rate': 5.8461794572998165e-05, 'epoch': 2.4504166177678677}
+{'loss': 0.0201, 'grad_norm': 0.14555847644805908, 'learning_rate': 5.7962377226569004e-05, 'epoch': 2.4551109024762354}
+{'loss': 0.0203, 'grad_norm': 0.7348287105560303, 'learning_rate': 5.746295988013983e-05, 'epoch': 2.4598051871846027}
+{'loss': 0.0209, 'grad_norm': 0.7526180148124695, 'learning_rate': 5.696354253371067e-05, 'epoch': 2.4644994718929705}
+{'loss': 0.0163, 'grad_norm': 0.12019161880016327, 'learning_rate': 5.64641251872815e-05, 'epoch': 2.4691937566013378}
+{'loss': 0.0184, 'grad_norm': 0.6511954665184021, 'learning_rate': 5.596470784085233e-05, 'epoch': 2.4738880413097055}
+{'loss': 0.0188, 'grad_norm': 0.7195489406585693, 'learning_rate': 5.5465290494423165e-05, 'epoch': 2.478582326018073}
+{'loss': 0.0161, 'grad_norm': 0.041837818920612335, 'learning_rate': 5.4965873147994004e-05, 'epoch': 2.4832766107264406}
+{'loss': 0.0195, 'grad_norm': 0.328693687915802, 'learning_rate': 5.446645580156484e-05, 'epoch': 2.487970895434808}
+{'loss': 0.0218, 'grad_norm': 0.4885045289993286, 'learning_rate': 5.396703845513567e-05, 'epoch': 2.4926651801431756}
+{'loss': 0.0222, 'grad_norm': 0.10167248547077179, 'learning_rate': 5.346762110870651e-05, 'epoch': 2.4973594648515434}
+{'loss': 0.019, 'grad_norm': 0.2752445638179779, 'learning_rate': 5.296820376227733e-05, 'epoch': 2.5020537495599107}
+{'loss': 0.0219, 'grad_norm': 0.0531364306807518, 'learning_rate': 5.246878641584817e-05, 'epoch': 2.5067480342682784}
+{'loss': 0.0185, 'grad_norm': 0.20704488456249237, 'learning_rate': 5.1969369069419005e-05, 'epoch': 2.5114423189766457}
+{'loss': 0.0213, 'grad_norm': 0.7533148527145386, 'learning_rate': 5.1469951722989844e-05, 'epoch': 2.5161366036850135}
+{'loss': 0.0196, 'grad_norm': 0.26476189494132996, 'learning_rate': 5.0970534376560676e-05, 'epoch': 2.520830888393381}
+{'loss': 0.0198, 'grad_norm': 0.19116191565990448, 'learning_rate': 5.047111703013151e-05, 'epoch': 2.5255251731017485}
+{'loss': 0.0187, 'grad_norm': 0.6858471035957336, 'learning_rate': 4.997169968370235e-05, 'epoch': 2.5302194578101163}
+{'loss': 0.0194, 'grad_norm': 0.14762121438980103, 'learning_rate': 4.947228233727317e-05, 'epoch': 2.5349137425184836}
+{'loss': 0.0153, 'grad_norm': 0.18235300481319427, 'learning_rate': 4.897286499084401e-05, 'epoch': 2.5396080272268513}
+{'loss': 0.0207, 'grad_norm': 0.022411877289414406, 'learning_rate': 4.8473447644414844e-05, 'epoch': 2.544302311935219}
+{'loss': 0.0162, 'grad_norm': 0.03189769387245178, 'learning_rate': 4.797403029798568e-05, 'epoch': 2.5489965966435864}
+{'loss': 0.0174, 'grad_norm': 0.0395059734582901, 'learning_rate': 4.747461295155651e-05, 'epoch': 2.553690881351954}
+{'loss': 0.0205, 'grad_norm': 0.10070707648992538, 'learning_rate': 4.697519560512735e-05, 'epoch': 2.5583851660603214}
+{'loss': 0.0197, 'grad_norm': 0.13617689907550812, 'learning_rate': 4.647577825869819e-05, 'epoch': 2.563079450768689}
+{'loss': 0.0238, 'grad_norm': 0.23771844804286957, 'learning_rate': 4.597636091226901e-05, 'epoch': 2.567773735477057}
+{'loss': 0.0158, 'grad_norm': 0.686728298664093, 'learning_rate': 4.547694356583985e-05, 'epoch': 2.572468020185424}
+{'loss': 0.0154, 'grad_norm': 0.29748648405075073, 'learning_rate': 4.4977526219410684e-05, 'epoch': 2.577162304893792}
+{'loss': 0.0196, 'grad_norm': 0.3164677619934082, 'learning_rate': 4.4478108872981516e-05, 'epoch': 2.5818565896021592}
+{'loss': 0.0175, 'grad_norm': 0.17038458585739136, 'learning_rate': 4.397869152655235e-05, 'epoch': 2.586550874310527}
+{'loss': 0.0208, 'grad_norm': 1.0197815895080566, 'learning_rate': 4.347927418012319e-05, 'epoch': 2.5912451590188947}
+{'loss': 0.0171, 'grad_norm': 1.6529878377914429, 'learning_rate': 4.2979856833694026e-05, 'epoch': 2.595939443727262}
+{'loss': 0.0263, 'grad_norm': 0.28789326548576355, 'learning_rate': 4.248043948726485e-05, 'epoch': 2.6006337284356293}
+{'loss': 0.0187, 'grad_norm': 0.12135045975446701, 'learning_rate': 4.198102214083569e-05, 'epoch': 2.605328013143997}
+{'loss': 0.018, 'grad_norm': 0.9825138449668884, 'learning_rate': 4.148160479440652e-05, 'epoch': 2.610022297852365}
+{'loss': 0.0192, 'grad_norm': 0.39639776945114136, 'learning_rate': 4.0982187447977355e-05, 'epoch': 2.6147165825607326}
+{'loss': 0.0173, 'grad_norm': 0.1437026858329773, 'learning_rate': 4.048277010154819e-05, 'epoch': 2.6194108672691}
+{'loss': 0.0175, 'grad_norm': 0.735375702381134, 'learning_rate': 3.9983352755119026e-05, 'epoch': 2.624105151977467}
+{'loss': 0.0179, 'grad_norm': 1.1507468223571777, 'learning_rate': 3.9483935408689866e-05, 'epoch': 2.628799436685835}
+{'loss': 0.0128, 'grad_norm': 0.3282228410243988, 'learning_rate': 3.898451806226069e-05, 'epoch': 2.6334937213942027}
+{'loss': 0.023, 'grad_norm': 1.3015347719192505, 'learning_rate': 3.848510071583153e-05, 'epoch': 2.63818800610257}
+{'loss': 0.0177, 'grad_norm': 0.5328582525253296, 'learning_rate': 3.7985683369402356e-05, 'epoch': 2.6428822908109377}
+{'loss': 0.0181, 'grad_norm': 0.2827911674976349, 'learning_rate': 3.7486266022973195e-05, 'epoch': 2.647576575519305}
+{'loss': 0.0155, 'grad_norm': 0.4385247230529785, 'learning_rate': 3.698684867654403e-05, 'epoch': 2.6522708602276728}
+{'loss': 0.0197, 'grad_norm': 0.17036765813827515, 'learning_rate': 3.6487431330114866e-05, 'epoch': 2.6569651449360405}
+{'loss': 0.0185, 'grad_norm': 0.00614878861233592, 'learning_rate': 3.59880139836857e-05, 'epoch': 2.661659429644408}
+{'loss': 0.0173, 'grad_norm': 0.18707777559757233, 'learning_rate': 3.548859663725653e-05, 'epoch': 2.6663537143527756}
+{'loss': 0.0182, 'grad_norm': 0.36444491147994995, 'learning_rate': 3.498917929082736e-05, 'epoch': 2.671047999061143}
+{'loss': 0.0169, 'grad_norm': 0.44906049966812134, 'learning_rate': 3.4489761944398195e-05, 'epoch': 2.6757422837695106}
+{'loss': 0.0229, 'grad_norm': 0.2457696944475174, 'learning_rate': 3.3990344597969034e-05, 'epoch': 2.6804365684778784}
+{'loss': 0.0192, 'grad_norm': 2.4015371799468994, 'learning_rate': 3.3490927251539866e-05, 'epoch': 2.6851308531862457}
+{'loss': 0.0188, 'grad_norm': 0.3266468644142151, 'learning_rate': 3.2991509905110705e-05, 'epoch': 2.6898251378946134}
+{'loss': 0.016, 'grad_norm': 0.2492024153470993, 'learning_rate': 3.249209255868154e-05, 'epoch': 2.6945194226029807}
+{'loss': 0.0234, 'grad_norm': 0.22210489213466644, 'learning_rate': 3.199267521225237e-05, 'epoch': 2.6992137073113485}
+{'loss': 0.0149, 'grad_norm': 0.02842128835618496, 'learning_rate': 3.14932578658232e-05, 'epoch': 2.703907992019716}
+{'loss': 0.0259, 'grad_norm': 1.091384768486023, 'learning_rate': 3.0993840519394034e-05, 'epoch': 2.7086022767280835}
+{'loss': 0.0202, 'grad_norm': 0.11021772027015686, 'learning_rate': 3.049442317296487e-05, 'epoch': 2.7132965614364513}
+{'loss': 0.0223, 'grad_norm': 0.3575606048107147, 'learning_rate': 2.999500582653571e-05, 'epoch': 2.7179908461448186}
+{'loss': 0.0182, 'grad_norm': 0.6490006446838379, 'learning_rate': 2.949558848010654e-05, 'epoch': 2.7226851308531863}
+{'loss': 0.0173, 'grad_norm': 0.1748916357755661, 'learning_rate': 2.8996171133677374e-05, 'epoch': 2.727379415561554}
+{'loss': 0.0153, 'grad_norm': 1.154727816581726, 'learning_rate': 2.849675378724821e-05, 'epoch': 2.7320737002699214}
+{'loss': 0.018, 'grad_norm': 0.204603374004364, 'learning_rate': 2.799733644081904e-05, 'epoch': 2.7367679849782887}
+{'loss': 0.0254, 'grad_norm': 0.8297727704048157, 'learning_rate': 2.7497919094389874e-05, 'epoch': 2.7414622696866564}
+{'loss': 0.0231, 'grad_norm': 0.27664461731910706, 'learning_rate': 2.699850174796071e-05, 'epoch': 2.746156554395024}
+{'loss': 0.0195, 'grad_norm': 0.07645098865032196, 'learning_rate': 2.6499084401531542e-05, 'epoch': 2.7508508391033915}
+{'loss': 0.0228, 'grad_norm': 0.25576040148735046, 'learning_rate': 2.599966705510238e-05, 'epoch': 2.755545123811759}
+{'loss': 0.0188, 'grad_norm': 0.17022989690303802, 'learning_rate': 2.5500249708673213e-05, 'epoch': 2.7602394085201265}
+{'loss': 0.0148, 'grad_norm': 0.7622727155685425, 'learning_rate': 2.500083236224405e-05, 'epoch': 2.7649336932284942}
+{'loss': 0.0163, 'grad_norm': 0.3423519432544708, 'learning_rate': 2.450141501581488e-05, 'epoch': 2.769627977936862}
+{'loss': 0.0151, 'grad_norm': 0.40639716386795044, 'learning_rate': 2.4001997669385713e-05, 'epoch': 2.7743222626452293}
+{'loss': 0.02, 'grad_norm': 0.3576199412345886, 'learning_rate': 2.350258032295655e-05, 'epoch': 2.779016547353597}
+{'loss': 0.0195, 'grad_norm': 0.9464954137802124, 'learning_rate': 2.300316297652738e-05, 'epoch': 2.7837108320619643}
+{'loss': 0.0233, 'grad_norm': 0.37681844830513, 'learning_rate': 2.250374563009822e-05, 'epoch': 2.788405116770332}
+{'loss': 0.0171, 'grad_norm': 0.5985904932022095, 'learning_rate': 2.2004328283669052e-05, 'epoch': 2.7930994014787}
+{'loss': 0.0175, 'grad_norm': 0.18819589912891388, 'learning_rate': 2.1504910937239885e-05, 'epoch': 2.797793686187067}
+{'loss': 0.0152, 'grad_norm': 0.06717471778392792, 'learning_rate': 2.100549359081072e-05, 'epoch': 2.802487970895435}
+{'loss': 0.0164, 'grad_norm': 0.5237520337104797, 'learning_rate': 2.0506076244381553e-05, 'epoch': 2.807182255603802}
+{'loss': 0.0167, 'grad_norm': 0.21139046549797058, 'learning_rate': 2.0006658897952385e-05, 'epoch': 2.81187654031217}
+{'loss': 0.0186, 'grad_norm': 0.4744098484516144, 'learning_rate': 1.950724155152322e-05, 'epoch': 2.8165708250205377}
+{'loss': 0.0142, 'grad_norm': 0.33488738536834717, 'learning_rate': 1.9007824205094053e-05, 'epoch': 2.821265109728905}
+{'loss': 0.019, 'grad_norm': 0.5637882947921753, 'learning_rate': 1.850840685866489e-05, 'epoch': 2.8259593944372727}
+2026-06-04 13:07:08,822 - INFO - Saving final adaptation weights...
+{'loss': 0.0108, 'grad_norm': 0.012503240257501602, 'learning_rate': 1.8008989512235724e-05, 'epoch': 2.83065367914564}
+{'loss': 0.018, 'grad_norm': 0.2899065315723419, 'learning_rate': 1.750957216580656e-05, 'epoch': 2.835347963854008}
+{'loss': 0.0143, 'grad_norm': 0.2624557316303253, 'learning_rate': 1.7010154819377392e-05, 'epoch': 2.8400422485623755}
+{'loss': 0.0173, 'grad_norm': 0.05400140956044197, 'learning_rate': 1.6510737472948224e-05, 'epoch': 2.844736533270743}
+{'loss': 0.0172, 'grad_norm': 0.41098901629447937, 'learning_rate': 1.601132012651906e-05, 'epoch': 2.8494308179791106}
+{'loss': 0.0203, 'grad_norm': 0.5257453918457031, 'learning_rate': 1.5511902780089896e-05, 'epoch': 2.854125102687478}
+{'loss': 0.0128, 'grad_norm': 0.08340660482645035, 'learning_rate': 1.5012485433660728e-05, 'epoch': 2.8588193873958456}
+{'loss': 0.0234, 'grad_norm': 0.247103750705719, 'learning_rate': 1.4513068087231562e-05, 'epoch': 2.8635136721042134}
+{'loss': 0.0191, 'grad_norm': 0.11150707304477692, 'learning_rate': 1.4013650740802396e-05, 'epoch': 2.8682079568125807}
+{'loss': 0.0162, 'grad_norm': 0.4365353286266327, 'learning_rate': 1.351423339437323e-05, 'epoch': 2.872902241520948}
+{'loss': 0.0162, 'grad_norm': 0.6474578976631165, 'learning_rate': 1.3014816047944064e-05, 'epoch': 2.8775965262293157}
+{'loss': 0.0186, 'grad_norm': 0.4907275140285492, 'learning_rate': 1.2515398701514898e-05, 'epoch': 2.8822908109376835}
+{'loss': 0.0186, 'grad_norm': 0.3833248019218445, 'learning_rate': 1.2015981355085733e-05, 'epoch': 2.8869850956460508}
+{'loss': 0.018, 'grad_norm': 0.6011648178100586, 'learning_rate': 1.1516564008656567e-05, 'epoch': 2.8916793803544185}
+{'loss': 0.0168, 'grad_norm': 0.3572656810283661, 'learning_rate': 1.10171466622274e-05, 'epoch': 2.896373665062786}
+{'loss': 0.017, 'grad_norm': 0.08020380139350891, 'learning_rate': 1.0517729315798234e-05, 'epoch': 2.9010679497711536}
+{'loss': 0.0146, 'grad_norm': 0.031435683369636536, 'learning_rate': 1.001831196936907e-05, 'epoch': 2.9057622344795213}
+{'loss': 0.0182, 'grad_norm': 0.3279920816421509, 'learning_rate': 9.518894622939903e-06, 'epoch': 2.9104565191878886}
+{'loss': 0.0176, 'grad_norm': 0.2614453136920929, 'learning_rate': 9.019477276510737e-06, 'epoch': 2.9151508038962564}
+{'loss': 0.024, 'grad_norm': 0.49252045154571533, 'learning_rate': 8.520059930081571e-06, 'epoch': 2.9198450886046237}
+{'loss': 0.017, 'grad_norm': 0.2759336829185486, 'learning_rate': 8.020642583652405e-06, 'epoch': 2.9245393733129914}
+{'loss': 0.0184, 'grad_norm': 0.4852609932422638, 'learning_rate': 7.521225237223239e-06, 'epoch': 2.929233658021359}
+{'loss': 0.0188, 'grad_norm': 0.10632512718439102, 'learning_rate': 7.021807890794073e-06, 'epoch': 2.9339279427297265}
+{'loss': 0.0168, 'grad_norm': 1.1442170143127441, 'learning_rate': 6.522390544364907e-06, 'epoch': 2.938622227438094}
+{'loss': 0.0214, 'grad_norm': 1.334380865097046, 'learning_rate': 6.022973197935741e-06, 'epoch': 2.9433165121464615}
+{'loss': 0.0159, 'grad_norm': 0.270126610994339, 'learning_rate': 5.523555851506576e-06, 'epoch': 2.9480107968548293}
+{'loss': 0.0157, 'grad_norm': 0.7550198435783386, 'learning_rate': 5.024138505077409e-06, 'epoch': 2.952705081563197}
+{'loss': 0.0202, 'grad_norm': 0.38411006331443787, 'learning_rate': 4.524721158648244e-06, 'epoch': 2.9573993662715643}
+{'loss': 0.0161, 'grad_norm': 0.24793922901153564, 'learning_rate': 4.0253038122190775e-06, 'epoch': 2.962093650979932}
+{'loss': 0.0173, 'grad_norm': 0.23349079489707947, 'learning_rate': 3.5258864657899115e-06, 'epoch': 2.9667879356882993}
+{'loss': 0.0193, 'grad_norm': 0.553429126739502, 'learning_rate': 3.0264691193607455e-06, 'epoch': 2.971482220396667}
+{'loss': 0.0214, 'grad_norm': 1.27001953125, 'learning_rate': 2.5270517729315794e-06, 'epoch': 2.976176505105035}
+{'loss': 0.0221, 'grad_norm': 0.28485146164894104, 'learning_rate': 2.027634426502414e-06, 'epoch': 2.980870789813402}
+{'loss': 0.0159, 'grad_norm': 0.31287598609924316, 'learning_rate': 1.5282170800732478e-06, 'epoch': 2.98556507452177}
+{'loss': 0.0168, 'grad_norm': 0.7679558992385864, 'learning_rate': 1.028799733644082e-06, 'epoch': 2.990259359230137}
+{'loss': 0.0205, 'grad_norm': 0.15459167957305908, 'learning_rate': 5.293823872149159e-07, 'epoch': 2.994953643938505}
+{'loss': 0.0169, 'grad_norm': 0.06175434961915016, 'learning_rate': 2.996504078574996e-08, 'epoch': 2.9996479286468727}
+
+>>> Epoch 2: running per-task generative eval...
+                boolq: 2411/3270 = 0.7373
+                 piqa: 1621/1838 = 0.8819
+          social_i_qa: 1607/1954 = 0.8224
+            hellaswag: 9437/10042 = 0.9398
+           winogrande: 1096/1267 = 0.8650
+        ARC-Challenge: 944/1172 = 0.8055
+             ARC-Easy: 2195/2376 = 0.9238
+           openbookqa: 434/500 = 0.8680
+                  AVG: 0.8555
+     *** NEW BEST AVG = 0.8555 at epoch 2 ***
+Saved adaptation weights to ./output/llama3_cs170k_QKVO_r32_360_360_lr3e-4_d0.005_ep3_s25/best_checkpoint/adaptation_weights.pt
+{'train_runtime': 43893.3983, 'train_samples_per_second': 11.648, 'train_steps_per_second': 0.728, 'train_loss': 0.04034018723388399, 'epoch': 2.9999295857293746}
+Saved adaptation weights to ./output/llama3_cs170k_QKVO_r32_360_360_lr3e-4_d0.005_ep3_s25/adaptation_weights_final.pt
+
+======================================================================
+COMMONSENSE-170K TRAINING COMPLETED
+======================================================================
+Best epoch:   2
+Best avg acc: 0.8555
+--- Per-task best accuracies ---
+             boolq: 0.7373
+              piqa: 0.8819
+       social_i_qa: 0.8224
+         hellaswag: 0.9398
+        winogrande: 0.8650
+     ARC-Challenge: 0.8055
+          ARC-Easy: 0.9238
+        openbookqa: 0.8680
+Best ckpt: ./output/llama3_cs170k_QKVO_r32_360_360_lr3e-4_d0.005_ep3_s25/best_checkpoint/adaptation_weights.pt
+======================================================================
