@@ -14,7 +14,7 @@ At fixed Tucker ranks, the trainable parameter count `n_p · (r₁² + r₂² + 
 ## Highlights
 
 - **Cross-layer structure.** Weights for each projection type (Q, V by default; optionally K, O) are stacked across layers and decomposed jointly, capturing correlations across layers, output dimensions, and input dimensions simultaneously.
-- **Exact weight preservation at initialization.** The HOSVD truncation residual is stored as a frozen buffer, so with `J⁽ⁿ⁾ = I` the model reproduces the pre-trained weights exactly (verified numerically to `1e-6` at every run start).
+- **Exact weight preservation at initialization.** - **Residual-preserving parametrization.** The HOSVD truncation residual is stored as a frozen buffer, so with `J⁽ⁿ⁾ = I` the model reproduces the pre-trained weights exactly, regardless of the Tucker ranks. In practice `J⁽ⁿ⁾` is initialized near identity (`I + 10⁻³·E`, `E ~ N(0, 1)`), so training starts close to, but not exactly at, the pre-trained weights (see Remark 1 and Theorem 3 of the paper). At startup the training script checks the exact-recovery property at `J⁽ⁿ⁾ = I` (tolerance `1e-6`) and logs the relative deviation of the actual initialization from the pre-trained weights.
 - **Tiny, dimension-independent budget.** Ranks `(32, 128, 128)` on two projection types give `2 × (32² + 128² + 128²) = 67,584` trainable parameters — for a 7B/8B model.
 - **Memory-efficient reconstruction.** Adapted per-layer weights are reconstructed on demand through a PyTorch parametrization hook; the full adapted tensor is never materialized.
 
