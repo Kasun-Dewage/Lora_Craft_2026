@@ -7,6 +7,8 @@
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
 </p>
 
+> **Note:** As promised to researchers at COLM 2026, I am releasing the code as it was moved from our cluster. I will clean up the repository in February 2027( I am sorry I am occupied until end of jan ) and will also publish a YouTube video explaining the tensor mathematics behind this work. In the meantime, please email any questions or issues to KasunTharuka.Dewage@ucf.edu.
+
 **CRAFT** (**C**ross-layer **R**ank **A**daptation via **F**rozen **T**ucker) is an extremely parameter-efficient fine-tuning (PEFT) method. Instead of decomposing per-layer weight *updates* (LoRA) or per-layer *weights* (PiSSA), CRAFT stacks the pre-trained attention weights of each projection type across **all** transformer layers into a 3D tensor, applies a full **Tucker-3 decomposition via HOSVD**, **freezes every resulting factor** (core tensor, factor matrices, and reconstruction residual), and trains only three tiny square adaptation matrices `J⁽¹⁾, J⁽²⁾, J⁽³⁾` per projection type.
 
 At fixed Tucker ranks, the trainable parameter count `n_p · (r₁² + r₂² + r₃²)` is **independent of both model dimension and depth** — e.g. only **0.067M** parameters for LLaMA3-8B, roughly **850× fewer than LoRA**, while surpassing LoRA's average accuracy on eight commonsense-reasoning benchmarks.
