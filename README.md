@@ -207,12 +207,11 @@ For each adapted projection type α ∈ P:
 The paper is currently under review. A BibTeX entry will be added once a public preprint is available:
 
 ```bibtex
-@article{dewage2026craft,
-  title   = {LoRA-CRAFT: Cross-layer Rank Adaptation via Frozen Tucker
-             Decomposition of Pre-trained Attention Weights},
-  author  = {Dewage, Kasun and Pensky, Marianna and De Silva, Suranadi and Mondal, Shankadeep},
-  year    = {2026},
-  note    = {Under review}
+@article{dewage2026lora,
+  title={LORA-CRAFT: Cross-layer Rank Adaptation via Frozen Tucker Decomposition of Pre-trained Attention Weights},
+  author={Dewage, Kasun and Pensky, Marianna and Mondal, Shankadeep and De Silva, Suranadi},
+  journal={arXiv preprint arXiv:2602.17510},
+  year={2026}
 }
 ```
 
